@@ -1,13 +1,18 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import type { Case, Tool } from './cases'
+import { ChapterTool } from './chapter-tools'
 
 export const tools: Record<Tool, [string, string]> = {
   phone:['♧','Điện thoại'],portal:['▤','Cổng sinh viên'],directory:['▥','Danh bạ'],transaction:['⇄','Giao dịch'],
-  email:['✉','Email'],browser:['◎','Trình duyệt'],call:['☎','Cuộc gọi'],shopping:['▣','Mua sắm']
+  email:['✉','Email'],browser:['◎','Trình duyệt'],call:['☎','Cuộc gọi'],shopping:['▣','Mua sắm'], document:['▤','Văn bản'], social:['▧','Mạng xã hội'], app:['▣','Kiểm tra ứng dụng'], media:['▣','Tư liệu'], qr:['▦','Đọc mã QR']
 }
 
-export function Simulator({ game, tool, collect }: { game: Case; tool: Tool; collect: (id: string) => void }) {
+export function Simulator(props:{game:Case;tool:Tool;collect:(id:string)=>void;answers:number[];found:string[]}) {
+  return props.game.caseId ? <ChapterTool {...props}/> : <PracticeSimulator {...props}/>
+}
+
+function PracticeSimulator({ game, tool, collect }: { game: Case; tool: Tool; collect: (id: string) => void }) {
   const [page, setPage] = useState('')
   const [detail, setDetail] = useState('')
   const [search, setSearch] = useState('')
@@ -173,5 +178,3 @@ export function Simulator({ game, tool, collect }: { game: Case; tool: Tool; col
       {page === 'support' && item('support')}
     </>, 'shopping')
 }
-
-

@@ -1,5 +1,18 @@
 # Changelog
 
+## Chapter 01 – Case & Story Update
+
+- Tích hợp năm vụ theo độ khó 1–5 và đưa ma trận vào Sổ tay kiểm chứng hiện tại.
+- Bổ sung bộ xem văn bản, mạng xã hội, kiểm tra ứng dụng, tư liệu và QR mô phỏng. Một số tài liệu chỉ mở sau hỏi đáp hoặc đối chiếu bên ngoài.
+- Thêm đánh giá theo nguồn đã đọc tại thời điểm nộp, gồm VERIFY khi chưa xác minh đủ và phê duyệt nguy hiểm khi xác minh chưa đủ ở hồ sơ viện phí.
+- Tách khóa lưu của Chapter 01 mới và giữ toàn bộ khóa cũ. Hiển thị xác nhận trước khi bắt đầu bộ mới nếu đã có hồ sơ cũ.
+
+## v0.3.0
+
+- Bổ sung chuyển động menu, hiệu ứng bàn trực và chuyển cảnh, có hỗ trợ giảm chuyển động.
+- Thêm Case Archive, mở khóa tuần tự và thông báo khi hoàn thành vụ mở màn kế tiếp.
+- Lưu hồ sơ đang chơi, báo cáo gần nhất và điểm cao nhất riêng cho từng vụ. Nhập bản lưu v0.2 và v0.1 vào khóa mới.
+
 ## v0.2.3
 
 - Hiển thị ngày trong ca trực và phiếu tiếp nhận, rút tên dịch vụ thành Cloud.
@@ -32,6 +45,3 @@
 
 - Bản chơi thử Chapter 01 với năm vụ, tám công cụ giả lập, kiểm chứng lời khai và lưu ca trực trong trình duyệt.
 - Báo cáo đạt tối đa 42 điểm qua năm vụ. 42/42 là điểm gameplay quan sát được trong một lượt kiểm thử với đáp án đúng.
-
-
-

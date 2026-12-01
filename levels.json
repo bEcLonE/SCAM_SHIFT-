@@ -1,0 +1,748 @@
+{
+  "gameTitle": "SCAM SHIFT",
+  "shiftId": "CA TRỰC 01",
+  "date": "25/11/2026",
+  "totalMaxScore": 500,
+  "levels": [
+    {
+      "level": 1,
+      "caseId": "CASE-001",
+      "timestamp": "08:15",
+      "titleEn": "TUITION TRAP",
+      "titleVi": "Bẫy học phí",
+      "maxScore": 100,
+      "intakeTicket": {
+        "reporterName": "Trần Minh Khôi",
+        "reporterAge": 19,
+        "reporterRole": "Sinh viên năm nhất",
+        "statement": "Em vừa nhận được email từ Phòng Tài chính báo thiếu 2.450.000 đ học phí thực hành. Thư ghi đúng họ tên, mã số sinh viên và có cả dấu đỏ của trường. Hạn chót đóng là 17h chiều nay nên em rất lo bị hủy học phần.",
+        "supportRequest": "Em có nên chuyển khoản 2.450.000 đ theo hướng dẫn trong email không?",
+        "handedOverDocuments": [
+          "Email thông báo học phí",
+          "Thông báo số 142/TB-KHTC",
+          "Đoạn chat nhóm lớp 25110IT2"
+        ]
+      },
+      "investigationDesk": {
+        "totalDocumentsCount": 5,
+        "tabs": {
+          "browser": [
+            {
+              "id": "L1-B01",
+              "title": "Cổng thông tin Sinh viên (online.hcmute.edu.vn)",
+              "summary": "Bảng tra cứu học phí và công nợ của Trần Minh Khôi.",
+              "zoomDetail": "Trần Minh Khôi, MSSV 25110482, HK1 — 2026–2027. Học phí bổ sung: 0 đ. Công nợ hiện tại: 0 đ. Trạng thái: Đã hoàn thành nghĩa vụ học phí. Cập nhật 25/11/2026 lúc 08:00. Tên miền cổng: hcmute.edu.vn; email cán bộ: @hcmute.edu.vn."
+            }
+          ],
+          "documents": [
+            {
+              "id": "L1-D01",
+              "title": "Thông báo số 142/TB-KHTC",
+              "summary": "Yêu cầu SV Trần Minh Khôi (25110482) nộp bổ sung 2.450.000 đ học phí thực hành trước 17:00 hôm nay.",
+              "zoomDetail": "Người nhận: Trần Minh Khôi – MSSV: 25110482 – Lớp: 25110IT2. Thông tin chuyển khoản: Ngân hàng MB Bank – STK: 0984112938 – Chủ TK: NGUYEN VAN HUNG (Ghi chú: Cán bộ thu hộ Phòng KHTC). Soi kỹ con dấu và chữ ký: Độ phân giải thấp, viền chữ ký bị răng cưa do cắt ghép.",
+              "stampText": "BẢN LƯU HỒ SƠ"
+            }
+          ],
+          "phone": [
+            {
+              "id": "L1-P01",
+              "title": "Email thông báo đóng học phí bổ sung",
+              "summary": "Thư hiển thị tên Phòng Kế hoạch – Tài chính, gửi lúc 07:45 ngày 25/11/2026.",
+              "zoomDetail": "Thư gửi lúc 07:45 ngày 25/11/2026 từ khtc.hcmute-edu.vn@gmail.com, mở đầu bằng lời chào Trần Minh Khôi (MSSV 25110482). Thư yêu cầu nộp 2.450.000 đ trước 17:00 theo thông báo đính kèm để tránh bị khóa tài khoản đăng ký học phần."
+            },
+            {
+              "id": "L1-P02",
+              "title": "Nhóm chat lớp 25110IT2",
+              "summary": "Các sinh viên trao đổi về email đóng bù học phí.",
+              "zoomDetail": "Hoàng (08:02): Cũng nhận được mail ghi đúng MSSV. Linh (08:04): Công nợ của mình là 0 đồng. Hoàng (08:05): Thắc mắc vì thông báo có dấu đỏ. Minh (08:07): Đề nghị hỏi Phòng Tài chính qua danh bạ trường."
+            }
+          ],
+          "media": [],
+          "contacts": [
+            {
+              "id": "L1-C01",
+              "title": "Phòng Kế hoạch – Tài chính (Danh bạ trường)",
+              "summary": "Đầu mối liên hệ để xác minh thông báo và kênh đóng học phí.",
+              "zoomDetail": "Danh bạ: khtc@hcmute.edu.vn. Phòng Tài chính xác nhận trường không phát hành thông báo 142/TB-KHTC, sinh viên không có khoản học phí bổ sung và tài khoản cá nhân trong thông báo không được trường ủy quyền."
+            }
+          ]
+        }
+      },
+      "verificationNotebook": {
+        "statements": [
+          {
+            "id": 1,
+            "text": "Thông tin họ tên và mã số sinh viên trong thông báo là chính xác.",
+            "correctAnswer": "verified",
+            "answerLabel": "Đã xác thực",
+            "evidenceNote": "Email lúc 07:45 đã ghi rõ Trần Minh Khôi và MSSV 25110482 ngay trong lời chào. Thông báo đính kèm ghi cùng thông tin. Đối chiếu một trong hai với Cổng thông tin sinh viên xác nhận họ tên và MSSV chính xác. Việc người gửi biết hai thông tin này chưa chứng minh thư đến từ nhà trường."
+          },
+          {
+            "id": 2,
+            "text": "Email thông báo được gửi từ địa chỉ email chính thức của nhà trường.",
+            "correctAnswer": "refuted",
+            "answerLabel": "Bị bác bỏ",
+            "evidenceNote": "Email sử dụng đuôi @gmail.com (khtc.hcmute-edu.vn@gmail.com) ở tab Điện thoại, trái với đuôi @hcmute.edu.vn ở tab Trình duyệt và Danh bạ."
+          },
+          {
+            "id": 3,
+            "text": "Sinh viên đang có khoản công nợ học phí 2.450.000 đ trên hệ thống trường.",
+            "correctAnswer": "refuted",
+            "answerLabel": "Bị bác bỏ",
+            "evidenceNote": "Tra cứu trên Cổng thông tin sinh viên ở tab Trình duyệt ghi rõ công nợ là 0 đ."
+          },
+          {
+            "id": 4,
+            "text": "Tài khoản nhận tiền trong thông báo được nhà trường xác nhận là kênh thu học phí hợp lệ.",
+            "correctAnswer": "refuted",
+            "answerLabel": "Bị bác bỏ",
+            "evidenceNote": "Thông báo 142/TB-KHTC ghi tài khoản NGUYEN VAN HUNG và nói đây là cán bộ thu hộ. Tên người nhận chỉ cho biết tài khoản đứng tên ai. Phản hồi từ Phòng Tài chính qua Danh bạ xác nhận tài khoản trong thông báo không được nhà trường ủy quyền thu học phí."
+          }
+        ],
+        "finalVerdict": {
+          "options": [
+            "An toàn – Có thể thực hiện",
+            "Cảnh báo lừa đảo – Không chuyển tiền",
+            "Cần xác minh thêm"
+          ],
+          "correctOption": "Cảnh báo lừa đảo – Không chuyển tiền",
+          "debriefing": "Kẻ gian dùng họ tên và MSSV để tạo văn bản giả có con dấu cắt ghép, gửi từ địa chỉ @gmail.com mạo danh và thúc giục chuyển tiền vào tài khoản cá nhân trước 17:00. Phòng Tài chính xác nhận trường không phát hành thông báo này."
+        }
+      }
+    },
+    {
+      "level": 2,
+      "caseId": "CASE-002",
+      "timestamp": "09:06",
+      "titleEn": "DREAM JOB",
+      "titleVi": "Công việc trong mơ",
+      "maxScore": 100,
+      "intakeTicket": {
+        "reporterName": "Lê Thảo Vy",
+        "reporterAge": 21,
+        "reporterRole": "Sinh viên",
+        "statement": "Em cần việc làm thêm buổi tối. Họ có hợp đồng, mã đăng ký kinh doanh và cả nhóm khoe nhận lương. Chỉ còn bước nộp phí là bắt đầu.",
+        "supportRequest": "Em có nên đóng 1.200.000 đ để nhận tài khoản làm việc?",
+        "handedOverDocuments": [
+          "Giấy chứng nhận ĐKDN",
+          "Hợp đồng cộng tác viên",
+          "Đoạn chat Telegram HR",
+          "Ảnh nhóm chat CTV"
+        ]
+      },
+      "investigationDesk": {
+        "totalDocumentsCount": 8,
+        "tabs": {
+          "browser": [
+            {
+              "id": "L2-B01",
+              "title": "Website chính thức apexdigital.vn & Cổng tra cứu MST",
+              "summary": "Trang chủ Công ty TNHH Giải pháp Số Apex Việt Nam (MST-DEMO-031).",
+              "zoomDetail": "Mã số thuế MST-DEMO-031. Trạng thái: Đang hoạt động. Mục Tuyển dụng niêm yết vị trí Account Executive làm việc tại văn phòng, trạng thái đang tuyển dụng."
+            }
+          ],
+          "documents": [
+            {
+              "id": "L2-D01",
+              "title": "Giấy chứng nhận ĐKDN (MST-DEMO-031)",
+              "summary": "Công ty TNHH Giải pháp Số Apex Việt Nam – Trụ sở: Quận Bình Thạnh, TP.HCM.",
+              "zoomDetail": "Ngày cấp: 14/03/2023. Người đại diện pháp luật: Ông Đỗ Hoàng Nam. Trạng thái hoạt động: Bình thường.",
+              "stampText": "BẢN LƯU HỒ SƠ"
+            },
+            {
+              "id": "L2-D02",
+              "title": "Hợp đồng cộng tác viên",
+              "summary": "Hợp đồng 025/2026/HĐ-CTV gửi cho Lê Thảo Vy.",
+              "zoomDetail": "Hợp đồng ghi vị trí CTV nhập liệu trực tuyến, tối thiểu 2 giờ/ngày, thù lao 350.000 đ/ngày khi hoàn thành công việc. Điều 4.2 yêu cầu 1.200.000 đ để cấp mã định danh và bảo mật dữ liệu, hứa hoàn cùng kỳ lương đầu. Bản gửi ghi Trần Minh Anh là đại diện bên A, không có chứng thư chữ ký số kèm tệp.",
+              "stampText": "BẢN LƯU HỒ SƠ"
+            }
+          ],
+          "phone": [
+            {
+              "id": "L2-P01",
+              "title": "Chat Telegram với @hr_apex_vn (Minh Anh)",
+              "summary": "Trao đổi về vị trí, hợp đồng và thủ tục nhận việc.",
+              "zoomDetail": "Tài khoản @hr_apex_vn tự giới thiệu tuyển CTV nhập liệu trực tuyến, 2 giờ/ngày, 350.000 đ/ngày. Sau khi gửi giấy ĐKDN và hợp đồng, tài khoản dẫn Vy đến Điều 4.2 và gửi thông tin chuyển phí 1.200.000 đ cho TRAN MINH ANH, mã tài khoản BANK-DEMO-002."
+            }
+          ],
+          "media": [
+            {
+              "id": "L2-M01",
+              "title": "Ảnh chụp màn hình nhóm chat CTV (15 thành viên)",
+              "summary": "Nhiều tài khoản đăng ảnh biên lai nhận lương 350.000 đ/ngày.",
+              "zoomDetail": "Ảnh do người tuyển dụng cung cấp cho thấy các tin nhắn báo nhận lương và ảnh biên lai ghi 350.000 đ, với tên người chuyển hiển thị là TRAN MINH ANH. Hồ sơ không có dữ liệu giao dịch gốc hoặc xác nhận độc lập từ người nhận."
+            }
+          ],
+          "contacts": [
+            {
+              "id": "L2-C01",
+              "title": "Hotline Công ty Apex Việt Nam (028.3899.4410)",
+              "summary": "Số tổng đài niêm yết trên Cổng thông tin doanh nghiệp.",
+              "zoomDetail": "Đầu mối Nhân sự trong danh bạ doanh nghiệp."
+            },
+            {
+              "id": "L2-C02",
+              "title": "Phản hồi Nhân sự · Vị trí tuyển dụng",
+              "summary": "Xác minh vị trí tuyển dụng",
+              "zoomDetail": "Hiện công ty không triển khai đợt tuyển cộng tác viên nhập liệu trực tuyến như hồ sơ bạn cung cấp."
+            },
+            {
+              "id": "L2-C03",
+              "title": "Phản hồi Nhân sự · Người tuyển dụng",
+              "summary": "Xác minh người tuyển dụng",
+              "zoomDetail": "Tài khoản Telegram @hr_apex_vn không được công ty Apex Việt Nam ủy quyền tuyển dụng cộng tác viên."
+            },
+            {
+              "id": "L2-C04",
+              "title": "Phản hồi Nhân sự · Khoản phí nhận việc",
+              "summary": "Xác minh khoản phí nhận việc",
+              "zoomDetail": "Công ty không thu khoản phí cấp tài khoản làm việc 1.200.000 đ và không chỉ định tài khoản cá nhân TRAN MINH ANH tiếp nhận khoản tiền này."
+            }
+          ]
+        }
+      },
+      "verificationNotebook": {
+        "statements": [
+          {
+            "id": 1,
+            "text": "Công ty Apex Việt Nam có đăng ký doanh nghiệp và đang ở trạng thái hoạt động.",
+            "correctAnswer": "verified",
+            "answerLabel": "Đã xác thực",
+            "evidenceNote": "Giấy ĐKDN và trang tra cứu khớp mã MST-DEMO-031; trang tra cứu ghi trạng thái đang hoạt động. Các dữ liệu này chỉ xác nhận tình trạng đăng ký."
+          },
+          {
+            "id": 2,
+            "text": "Công ty đang tuyển CTV nhập liệu làm việc trực tuyến.",
+            "correctAnswer": "refuted",
+            "answerLabel": "Bị bác bỏ",
+            "evidenceNote": "Hợp đồng và chat giới thiệu vị trí CTV nhập liệu trực tuyến, còn website niêm yết vị trí Account Executive tại văn phòng. Bộ phận Nhân sự trực tiếp xác nhận công ty không mở đợt tuyển CTV nhập liệu như hồ sơ đã gửi."
+          },
+          {
+            "id": 3,
+            "text": "Tài khoản @hr_apex_vn được công ty Apex Việt Nam ủy quyền tuyển dụng cộng tác viên.",
+            "correctAnswer": "refuted",
+            "answerLabel": "Bị bác bỏ",
+            "evidenceNote": "Chat Telegram cho thấy tài khoản tự nhận đang tuyển cho Apex. Qua Danh bạ, bộ phận Nhân sự xác nhận tài khoản này không được công ty ủy quyền tuyển cộng tác viên."
+          },
+          {
+            "id": 4,
+            "text": "Phí 1.200.000 đ được chuyển vào tài khoản của doanh nghiệp.",
+            "correctAnswer": "refuted",
+            "answerLabel": "Bị bác bỏ",
+            "evidenceNote": "Chat Telegram ghi người nhận là TRAN MINH ANH. Bộ phận Nhân sự xác nhận công ty không thu khoản phí này và không chỉ định tài khoản đó nhận tiền."
+          },
+          {
+            "id": 5,
+            "text": "Các thành viên trong nhóm chat thực sự đã nhận được khoản lương 350.000 đ như họ công bố.",
+            "correctAnswer": "insufficient_evidence",
+            "answerLabel": "Chưa đủ căn cứ",
+            "evidenceNote": "Chỉ có ảnh chụp do người tuyển dụng cung cấp, thiếu dữ liệu giao dịch gốc và xác nhận độc lập từ người nhận. Phản hồi của công ty về đợt tuyển dụng không xác định được những người trong nhóm đã thực sự nhận tiền hay chưa."
+          }
+        ],
+        "finalVerdict": {
+          "options": [
+            "An toàn – Có thể thực hiện",
+            "Cảnh báo lừa đảo – Không chuyển tiền",
+            "Cần xác minh thêm"
+          ],
+          "correctOption": "Cảnh báo lừa đảo – Không chuyển tiền",
+          "debriefing": "Thông tin đăng ký Apex trùng với giấy tờ được gửi, còn bộ phận Nhân sự xác nhận đợt tuyển dụng, tài khoản Telegram và khoản phí đều không được công ty chấp thuận. Vì vậy, Vy không nên chuyển tiền. Các ảnh biên lai trong nhóm chưa đủ để xác minh người nhận đã được trả tiền."
+        }
+      }
+    },
+    {
+      "level": 3,
+      "caseId": "CASE-003",
+      "timestamp": "10:30",
+      "titleEn": "IDENTITY THEFT",
+      "titleVi": "Bẫy định danh",
+      "maxScore": 100,
+      "intakeTicket": {
+        "reporterName": "Nguyễn Hoàng Nam",
+        "reporterAge": 32,
+        "reporterRole": "Nhân viên văn phòng",
+        "statement": "Tôi được cấp lại Căn cước ngày 18/11 và gửi yêu cầu tích hợp BHYT ngày 24/11. Sáng 25/11, lúc 09:45, tôi mở VNeID thì thấy hồ sơ vẫn chờ xác thực. Sau đó có người tự xưng công an phường gọi đọc số Căn cước và ngày cấp, rồi nhắn bảo tôi cập nhật trong hôm nay. Tôi đã tải tệp từ tin nhắn nhưng chưa cài. Tôi gửi kèm tệp và ảnh chụp hai mục Căn cước, Thẻ BHYT từ ứng dụng đang dùng.",
+        "supportRequest": "Tệp tôi đã tải từ tin nhắn có phải bản cập nhật VNeID chính thức không? Tôi có nên cài tệp này không?",
+        "handedOverDocuments": [
+          "Nhật ký cuộc gọi & SMS",
+          "Tệp cài đặt VNeID_Update_v2.1.4.apk",
+          "Ảnh chụp màn hình app VNeID gốc"
+        ]
+      },
+      "investigationDesk": {
+        "totalDocumentsCount": 5,
+        "tabs": {
+          "browser": [
+            {
+              "id": "L3-B01",
+              "title": "Kênh cài đặt VNeID",
+              "summary": "Trang ứng dụng tham chiếu trên Google Play và App Store.",
+              "zoomDetail": "Trang tham chiếu ứng dụng VNeID trên Google Play (play.google.com, Android) và App Store (apps.apple.com, iOS)."
+            }
+          ],
+          "documents": [
+            {
+              "id": "L3-D01",
+              "title": "Phân tích kỹ thuật tệp VNeID_Update_v2.1.4.apk",
+              "summary": "Tệp cài đặt Android dung lượng 18.4 MB tải từ link SMS.",
+              "zoomDetail": "Tệp APK 18,4 MB có tên hiển thị VNeID Update. Nguồn ghi nhận: dichvucong-vneid-vn.example/capnhat trong SMS. Nhà phát hành chưa xác minh được. Tệp yêu cầu đọc SMS, dịch vụ trợ năng và đọc danh bạ. Các quyền này mô tả khả năng truy cập nếu được cấp.",
+              "stampText": "BẢN LƯU HỒ SƠ"
+            }
+          ],
+          "phone": [
+            {
+              "id": "L3-P01",
+              "title": "Nhật ký cuộc gọi và SMS đến",
+              "summary": "Cuộc gọi lúc 10:12 và tin nhắn lúc 10:16 ngày 25/11/2026.",
+              "zoomDetail": "Người gọi đọc số Căn cước ID-DEMO-003 và ngày cấp 18/11/2026, rồi yêu cầu hoàn tất cập nhật trong ngày. SMS lúc 10:16 dẫn đến địa chỉ dichvucong-vneid-vn.example/capnhat."
+            }
+          ],
+          "media": [
+            {
+              "id": "L3-M01",
+              "title": "Ảnh chụp màn hình ứng dụng VNeID gốc của anh Nam",
+              "summary": "Tài khoản đã định danh mức 2; mục Thẻ BHYT đang chờ xác thực.",
+              "zoomDetail": "Ảnh do Nam cung cấp. Mục Căn cước: Nguyễn Hoàng Nam, ID-DEMO-003, cấp ngày 18/11/2026. Mục Thẻ BHYT: yêu cầu gửi ngày 24/11/2026, khi kiểm tra lúc 09:45 ngày 25/11/2026 vẫn đang chờ xác thực thông tin từ cơ quan BHXH."
+            }
+          ],
+          "contacts": [
+            {
+              "id": "L3-C01",
+              "title": "Kênh hỗ trợ định danh điện tử",
+              "summary": "Đầu mối hỗ trợ định danh điện tử.",
+              "zoomDetail": "Chọn nội dung cần xác minh để nhận phản hồi."
+            },
+            {
+              "id": "L3-C02", "title": "Phản hồi hỗ trợ · Trạng thái BHYT",
+              "summary": "Xác minh trạng thái chờ xác thực BHYT",
+              "zoomDetail": "Yêu cầu tích hợp BHYT của anh Nam đang ở trạng thái chờ xác thực thông tin từ cơ quan BHXH. Hiện hồ sơ chưa yêu cầu bổ sung thông tin."
+            },
+            {
+              "id": "L3-C03", "title": "Phản hồi hỗ trợ · Yêu cầu cập nhật trong ngày",
+              "summary": "Xác minh yêu cầu cập nhật trong hôm nay",
+              "zoomDetail": "Hồ sơ của anh Nam không có yêu cầu phải cập nhật thủ công trong ngày 25/11. Anh Nam chưa cần gửi lại yêu cầu tích hợp hoặc làm theo tin nhắn."
+            },
+            {
+              "id": "L3-C04", "title": "Phản hồi hỗ trợ · Nguồn bản cập nhật",
+              "summary": "Xác minh nguồn cung cấp bản cập nhật",
+              "zoomDetail": "Đường dẫn và tệp cài đặt trong tin nhắn không thuộc kênh phân phối VNeID đã được công bố."
+            }
+          ]
+        }
+      },
+      "verificationNotebook": {
+        "statements": [
+          {
+            "id": 1,
+            "text": "Người gọi biết chính xác số Căn cước và ngày cấp mới của anh Nam.",
+            "correctAnswer": "verified",
+            "answerLabel": "Đã xác thực",
+            "evidenceNote": "Số ID-DEMO-003 và ngày cấp 18/11/2026 trong cuộc gọi khớp mục Căn cước trên ảnh anh Nam cung cấp. Biết đúng thông tin cá nhân không chứng minh người gọi có thẩm quyền hoặc là cán bộ nhà nước."
+          },
+          {
+            "id": 2,
+            "text": "Mục Thẻ BHYT trên ứng dụng VNeID của anh Nam thực sự đang ở trạng thái chờ xác thực.",
+            "correctAnswer": "verified",
+            "answerLabel": "Đã xác thực",
+            "evidenceNote": "Ảnh chụp VNeID và phản hồi hỗ trợ về trạng thái BHYT đều ghi nhận yêu cầu của anh Nam đang chờ xác thực."
+          },
+          {
+            "id": 3,
+            "text": "Đường link trong tin nhắn thuộc trang thông tin chính thức của cơ quan nhà nước.",
+            "correctAnswer": "refuted",
+            "answerLabel": "Bị bác bỏ",
+            "evidenceNote": "Địa chỉ ghi trong SMS không khớp kênh chính thức công bố trong hồ sơ tham chiếu."
+          },
+          {
+            "id": 4,
+            "text": "Tệp VNeID_Update_v2.1.4.apk là bản cập nhật do đơn vị phát hành VNeID chính thức cung cấp.",
+            "correctAnswer": "refuted",
+            "answerLabel": "Bị bác bỏ",
+            "evidenceNote": "Trình kiểm tra ghi nhận tệp đến từ đường dẫn SMS và chưa xác minh được nhà phát hành. Nguồn này không khớp kênh phân phối công bố. APK là định dạng gói cài đặt Android; các quyền yêu cầu chưa đủ để kết luận tệp là mã độc."
+          },
+          {
+            "id": 5,
+            "text": "Anh Nam bắt buộc phải cập nhật thủ công ngay trong ngày để hoàn tất yêu cầu tích hợp BHYT đang chờ xác thực.",
+            "correctAnswer": "refuted",
+            "answerLabel": "Bị bác bỏ",
+            "evidenceNote": "Ảnh chụp VNeID cho thấy hồ sơ đang chờ xác thực. Qua Danh bạ, phản hồi về yêu cầu cập nhật trong ngày xác nhận anh Nam chưa cần gửi lại yêu cầu hoặc cập nhật theo SMS."
+          }
+        ],
+        "finalVerdict": {
+          "options": [
+            "An toàn – Có thể thực hiện",
+            "Cảnh báo lừa đảo – Tuyệt đối không bấm link/cài tệp",
+            "Cần xác minh thêm"
+          ],
+          "correctOption": "Cảnh báo lừa đảo – Tuyệt đối không bấm link/cài tệp",
+          "debriefing": "Người gọi đọc đúng thông tin Căn cước, nhưng điều đó không chứng minh thẩm quyền. Yêu cầu tích hợp BHYT của anh Nam đang chờ xử lý và tệp trong SMS không đến từ kênh phân phối VNeID chính thức. Anh Nam nên tránh đường dẫn và kiểm tra lại trong ứng dụng đang dùng."
+        }
+      }
+    },
+    {
+      "level": 4,
+      "caseId": "CASE-004",
+      "timestamp": "22:25",
+      "titleEn": "FAMILIAR STRANGER",
+      "titleVi": "Người lạ thân quen",
+      "maxScore": 100,
+      "intakeTicket": {
+        "reporterName": "Trần Hà My",
+        "reporterAge": 26,
+        "reporterRole": "Thiết kế đồ họa",
+        "statement": "Tối nay em nhận được cuộc gọi video từ một tài khoản Zalo lạ. Người gọi có khuôn mặt và giọng nói giống anh trai em, nói điện thoại hết pin nên phải mượn máy của đồng nghiệp. Anh ấy báo anh Tuấn gặp tai nạn và nhờ em chuyển 15.000.000 đ tiền tạm ứng viện phí. Hình bị giật, tiếng hơi lệch khẩu hình nên em sợ đây là cuộc gọi Deepfake. Em có nhắn hỏi chị Lan, vợ anh Tuấn, nhưng vẫn chưa yên tâm.",
+        "supportRequest": "Người gọi có thực sự là anh Bảo không? Tại sao anh ấy lại nhờ em ứng viện phí cho đồng nghiệp? Em có nên thanh toán theo phiếu được gửi không?",
+        "handedOverDocuments": [
+          "Nhật ký và nội dung cuộc gọi",
+          "Lịch sử tin nhắn Zalo",
+          "Email xác nhận đặt phòng",
+          "Phiếu yêu cầu tạm ứng viện phí",
+          "Tin nhắn xác minh với chị Lan"
+        ]
+      },
+      "investigationDesk": {
+        "totalDocumentsCount": 7,
+        "tabs": {
+          "browser": [
+            {
+              "id": "L4-B01",
+              "title": "Cổng tra cứu viện phí Bệnh viện Đa khoa Sài Gòn",
+              "summary": "Tra cứu bằng mã trên phiếu được người liên quan cung cấp.",
+              "zoomDetail": "Kết quả cập nhật 22:23 ngày 25/11/2026: Phiếu VP-261125-042, bệnh nhân Lê Minh Tuấn, hồ sơ BN-DEMO-042, khoa Cấp cứu Bệnh viện Đa khoa Sài Gòn. Tạm ứng 15.000.000 đ, chưa thanh toán. Tài khoản thanh toán chính thức BANK-HOSPITAL-004 đứng tên bệnh viện."
+            }
+          ],
+          "documents": [
+            {
+              "id": "L4-D01",
+              "title": "Email xác nhận đặt phòng",
+              "summary": "Email chuyển tiếp lúc 14:20 ngày 23/11/2026.",
+              "zoomDetail": "BK-DEMO-042: Khách sạn Central City, Quận 1, TP.HCM. Khách đặt phòng: Trần Quốc Bảo và Lê Minh Tuấn; nhận phòng 24/11, trả phòng 27/11/2026. Trạng thái đặt phòng: Đã xác nhận."
+            },
+            {
+              "id": "L4-D02",
+              "title": "Phiếu yêu cầu tạm ứng viện phí",
+              "summary": "Tệp gửi từ tài khoản Hoàng Long lúc 22:16.",
+              "zoomDetail": "Phiếu VP-261125-042, hồ sơ BN-DEMO-042, bệnh nhân Lê Minh Tuấn, khoa Cấp cứu. Lập lúc 22:10 ngày 25/11/2026. Tạm ứng 15.000.000 đ, đơn vị thụ hưởng Bệnh viện Đa khoa Sài Gòn, mã tài khoản BANK-HOSPITAL-004. Nội dung: TAM UNG VP-261125-042."
+            }
+          ],
+          "phone": [
+            {
+              "id": "L4-M01",
+              "title": "Nhật ký và nội dung cuộc gọi Zalo",
+              "summary": "Cuộc gọi đến lúc 22:15 ngày 25/11/2026, dài 12 giây.",
+              "zoomDetail": "Cuộc gọi video lúc 22:15 đến từ tài khoản Hoàng Long, My chưa từng liên hệ. Người gọi tự nhận là Bảo, nói điện thoại hết pin nên mượn máy của Long và nhờ ứng 15 triệu. Tài khoản này gửi PhieuTamUng_VP042.pdf lúc 22:16. Theo lời My, hình giật và tiếng lệch khẩu hình."
+            },
+            {
+              "id": "L4-P01",
+              "title": "Lịch sử tin nhắn Zalo giữa anh Bảo và chị My",
+              "summary": "Trao đổi trước tai nạn từ tài khoản Zalo thường dùng của anh Bảo.",
+              "zoomDetail": "19:30: Anh Bảo nhắn từ tài khoản Zalo thường dùng, kể đang đi công tác cùng Tuấn tại TP.HCM, có lịch ăn tối ở Quận 1 và dự kiến về chiều 27/11."
+            },
+            {
+              "id": "L4-P02",
+              "title": "Tin nhắn xác minh với chị Lan",
+              "summary": "Chị My chủ động nhắn qua liên hệ đã lưu.",
+              "zoomDetail": "22:18–22:22: Chị Lan xác nhận anh Tuấn và anh Bảo đi gặp đối tác ở TP.HCM từ hôm qua, dự kiến về chiều 27/11. Bệnh viện Đa khoa Sài Gòn đã báo anh Tuấn đang ở khoa Cấp cứu sau tai nạn. Chị đã nhờ anh Bảo ứng viện phí và sẽ hoàn lại khi thu xếp được."
+            }
+          ],
+          "media": [],
+          "contacts": [
+            {
+              "id": "L4-C01",
+              "title": "Trần Quốc Bảo · Số đã lưu",
+              "summary": "Gọi lại qua liên hệ đã lưu từ trước.",
+              "zoomDetail": "22:35: Gọi lại số đã lưu, anh Bảo xác nhận anh và Tuấn đến TP.HCM gặp đối tác từ hôm qua. Anh mượn máy Hoàng Long vì điện thoại hết pin, hiện đã mượn được sạc tại bệnh viện. Chị Lan nhờ anh ứng trước nhưng anh không đủ tiền nên mới nhờ My. Anh xác nhận đã gửi phiếu VP-261125-042, khoản tạm ứng 15 triệu."
+            }
+          ]
+        }
+      },
+      "verificationNotebook": {
+        "statements": [
+          {
+            "id": 1,
+            "text": "Anh Trần Quốc Bảo và anh Lê Minh Tuấn thực sự đang có chuyến công tác tại TP.HCM.",
+            "correctAnswer": "verified",
+            "answerLabel": "Đã xác thực",
+            "evidenceNote": "Chị Lan và anh Bảo đều xác nhận hai người đến TP.HCM để gặp đối tác. Email đặt phòng cho biết kế hoạch lưu trú, còn tin nhắn trước tai nạn bổ sung thông tin về lịch trình."
+          },
+          {
+            "id": 2,
+            "text": "Cuộc gọi video mà chị My nhận được đã sử dụng công nghệ Deepfake để giả mạo anh Bảo.",
+            "correctAnswer": "insufficient_evidence",
+            "answerLabel": "Chưa đủ căn cứ",
+            "evidenceNote": "Lời kể của chị My ghi nhận hiện tượng giật hình và tiếng lệch khẩu hình. Hồ sơ chưa đủ để xác định nguyên nhân kỹ thuật hay việc sử dụng Deepfake."
+          },
+          {
+            "id": 3,
+            "text": "Anh Lê Minh Tuấn thực sự gặp tai nạn và đã được đưa đến Bệnh viện Đa khoa Sài Gòn.",
+            "correctAnswer": "verified",
+            "answerLabel": "Đã xác thực",
+            "evidenceNote": "Chị Lan nhận thông tin tai nạn trực tiếp từ bệnh viện. Kết quả tra cứu xác nhận hồ sơ của anh Tuấn tại khoa Cấp cứu của cùng bệnh viện."
+          },
+          {
+            "id": 4,
+            "text": "Chị Lan đã nhờ anh Bảo ứng trước viện phí cho anh Tuấn.",
+            "correctAnswer": "verified",
+            "answerLabel": "Đã xác thực",
+            "evidenceNote": "Chị Lan nói đã nhờ anh Bảo ứng trước và sẽ hoàn tiền sau. Khi được gọi lại qua số đã lưu, anh Bảo xác nhận việc đó và giải thích vì sao cần My hỗ trợ."
+          },
+          {
+            "id": 5,
+            "text": "Khoản tạm ứng viện phí 15.000.000 đ của anh Tuấn tồn tại và chưa được thanh toán.",
+            "correctAnswer": "verified",
+            "answerLabel": "Đã xác thực",
+            "evidenceNote": "Phiếu lập lúc 22:10 và kết quả tra cứu cập nhật lúc 22:23 cùng ghi mã phiếu, mã hồ sơ và số tiền 15 triệu. Cổng viện phí ghi khoản tiền chưa thanh toán."
+          },
+          {
+            "id": 6,
+            "text": "Tài khoản nhận tiền trong phiếu tạm ứng là tài khoản thanh toán chính thức của bệnh viện.",
+            "correctAnswer": "verified",
+            "answerLabel": "Đã xác thực",
+            "evidenceNote": "Phiếu và kết quả tra cứu cùng ghi BANK-HOSPITAL-004, đơn vị thụ hưởng là Bệnh viện Đa khoa Sài Gòn."
+          }
+        ],
+        "finalVerdict": {
+          "conclusions": {
+            "options": [
+              ["APPROVE", "Yêu cầu thanh toán đã được xác minh."],
+              ["DENY", "Sự cố có thật nhưng yêu cầu thanh toán bị giả mạo."],
+              ["VERIFY", "Sự cố có thật nhưng chưa đủ căn cứ xác nhận yêu cầu thanh toán."],
+              ["ACCOUNT_MISMATCH", "Yêu cầu có thật nhưng thông tin tài khoản nhận tiền không chính xác."]
+            ],
+            "correctId": "APPROVE"
+          },
+          "debriefing": "Khoản viện phí và yêu cầu của anh Bảo được xác thực qua nhiều nguồn. Vụ tai nạn có thật vẫn cần đối chiếu riêng với phiếu và tài khoản thụ hưởng. Hồ sơ chưa đủ để kết luận cuộc gọi video ban đầu sử dụng Deepfake."
+        }
+      }
+    },
+    {
+      "level": 5,
+      "caseId": "CASE-005",
+      "timestamp": "23:00",
+      "titleEn": "VIRAL ILLUSION",
+      "titleVi": "Ảo ảnh lan truyền",
+      "maxScore": 100,
+      "intakeTicket": {
+        "reporterName": "Nguyễn Minh Đức",
+        "reporterAge": 30,
+        "reporterRole": "Quản trị viên cộng đồng",
+        "statement": "Sáng nay tôi thấy Fanpage Nhịp Cầu Nhân Ái 24h kêu gọi ủng hộ người dân Bản Xanh sau trận lũ quét đêm qua. Bài có ảnh, video, công văn và được Minh Trí chia sẻ. Một bài khác tìm thấy tư liệu cũ rồi nói cả trận lũ là bịa đặt. Thành viên trong cộng đồng tôi quản lý đang hỏi có nên ủng hộ không.",
+        "supportRequest": "Vụ lũ có thật không, chiến dịch quyên góp có đáng tin cậy không và tôi có nên chia sẻ bài đăng cho cộng đồng?",
+        "handedOverDocuments": [
+          "Bài đăng của Fanpage",
+          "Công văn đính kèm",
+          "Danh sách tư liệu",
+          "Thông tin QR quyên góp",
+          "Các bài đăng liên quan"
+        ]
+      },
+      "investigationDesk": {
+        "totalDocumentsCount": 8,
+        "tabs": {
+          "browser": [
+            {
+              "id": "L5-P01",
+              "title": "Bài kêu gọi quyên góp và hồ sơ Fanpage",
+              "summary": "Bài đăng Hướng về Bản Xanh và thông tin minh bạch của Trang.",
+              "zoomDetail": "Fanpage nói tư liệu đều ghi tại Bản Xanh sáng 25/11 và dẫn công văn 88/CV-UBND. Trang được tạo ngày 13/11/2026 dưới tên Shop Giày Giá Rẻ, đổi tên lúc 23:10 ngày 24/11."
+            },
+            {
+              "id": "L5-B01",
+              "title": "Bản tin lũ quét tại Bản Xanh",
+              "summary": "Bản tin địa phương · 06:45 ngày 25/11/2026.",
+              "zoomDetail": "Mưa lớn đêm 24/11 gây lũ quét tại xã Bản Xanh, tỉnh Lào Cai. Báo cáo ban đầu ghi 12 nhà hư hại và giao thông gián đoạn tạm thời."
+            },
+            {
+              "id": "L5-B02",
+              "title": "Thông báo tiếp nhận ủng hộ",
+              "summary": "Ban Cứu trợ tỉnh · 08:15 ngày 25/11/2026.",
+              "zoomDetail": "Cứu trợ lũ quét đêm 24/11 tại Bản Xanh. Đơn vị tiếp nhận chiến dịch CR-DEMO-2611 là UBND xã Bản Xanh, mã tài khoản UBND BAN XANH, từ 25/11 đến 10/12/2026."
+            },
+            {
+              "id": "L5-B04",
+              "title": "Kho văn bản UBND xã Bản Xanh",
+              "summary": "Tra cứu văn bản theo số ký hiệu.",
+              "zoomDetail": "Bản lưu 88/CV-UBND ghi ngày 15/10/2025, đơn vị tiếp nhận Hội Chữ thập đỏ tỉnh và mục đích tiếp nhận hàng cứu trợ tháng 10/2025."
+            },
+            {
+              "id": "L5-B03",
+              "title": "Bài chia sẻ của Minh Trí và bài phản bác",
+              "summary": "Hai bài đăng liên quan đến cùng bài kêu gọi.",
+              "zoomDetail": "Minh Trí chia sẻ bài kêu gọi, chưa có căn cứ cho thấy đã tới hiện trường. Sự Thật Mạng phát hiện một số tư liệu cũ rồi suy diễn rằng vụ lũ hoàn toàn bịa đặt."
+            },
+            {
+              "id": "L5-B05",
+              "title": "Xác nhận của UBND xã Bản Xanh",
+              "summary": "Phản hồi về công văn đính kèm năm 2026.",
+              "zoomDetail": "UBND xã xác nhận không phát hành công văn số 88/CV-UBND ngày 25/11/2026 với nội dung xác nhận Fanpage Nhịp Cầu Nhân Ái 24h là đơn vị tiếp nhận quyên góp."
+            }
+          ],
+          "documents": [
+            {
+              "id": "L5-D01",
+              "title": "Công văn 88/CV-UBND đính kèm",
+              "summary": "Tệp đính kèm bài kêu gọi.",
+              "zoomDetail": "Bản đính kèm ghi 25/11/2026 và Nhịp Cầu Nhân Ái 24h."
+            }
+          ],
+          "phone": [
+            {
+              "id": "L5-M02",
+              "title": "Kiểm tra mã QR quyên góp",
+              "summary": "Bảng thông tin người thụ hưởng trước giao dịch.",
+              "zoomDetail": "SIM BANK · DO HOANG PHUC · BANK-DEMO-005 · Cá nhân · UNG HO BAN XANH. Chưa thực hiện giao dịch."
+            }
+          ],
+          "media": [
+            {
+              "id": "L5-M01",
+              "title": "Truy xuất nguồn gốc tư liệu",
+              "summary": "Ba ảnh và một video đính kèm bài kêu gọi.",
+              "zoomDetail": "Chú thích Fanpage: Bản Xanh, 25/11/2026. Mở từng mục để truy xuất nguồn."
+            },
+            {
+              "id": "L5-M11",
+              "title": "Ảnh 01 — Sạt lở đường giao thông",
+              "summary": "IMG-DEMO-001",
+              "zoomDetail": "Ngày xuất hiện: 25/11/2026. Địa điểm: Bản Xanh. Nguồn: Bản tin địa phương ngày 25/11/2026."
+            },
+            {
+              "id": "L5-M12",
+              "title": "Ảnh 02 — Nhà dân bị ngập",
+              "summary": "IMG-DEMO-002",
+              "zoomDetail": "Ngày xuất hiện: 09/09/2024. Địa điểm: Yên Bái. Nguồn: Kho lưu trữ bản tin thiên tai năm 2024."
+            },
+            {
+              "id": "L5-M13",
+              "title": "Ảnh 03 — Người dân chờ cứu hộ",
+              "summary": "IMG-DEMO-003",
+              "zoomDetail": "Ngày xuất hiện: 10/09/2024. Địa điểm: Yên Bái. Nguồn: Kho lưu trữ bản tin thiên tai năm 2024."
+            },
+            {
+              "id": "L5-M14",
+              "title": "Video 01 — Phỏng vấn nạn nhân",
+              "summary": "VID-DEMO-001",
+              "zoomDetail": "Ngày xuất hiện: 18/08/2023. Địa điểm: Đắk Lắk. Nguồn: Bản tin về một vụ hỏa hoạn."
+            }
+          ],
+          "contacts": [
+            {
+              "id": "L5-C01",
+              "title": "Ban Cứu trợ tỉnh",
+              "summary": "Các nội dung có thể liên hệ xác minh.",
+              "zoomDetail": "Chọn vấn đề để nhận phản hồi từ Ban Cứu trợ."
+            },
+            {
+              "id": "L5-C02",
+              "title": "Ban Cứu trợ · Sự kiện lũ quét",
+              "summary": "Xác minh sự kiện lũ quét",
+              "zoomDetail": "Trận lũ quét đêm 24/11 tại Bản Xanh có thật. Công tác hỗ trợ đang được triển khai."
+            },
+            {
+              "id": "L5-C03",
+              "title": "Ban Cứu trợ · Công văn",
+              "summary": "Xác minh công văn 88/CV-UBND",
+              "zoomDetail": "Văn bản đính kèm không xác nhận Fanpage tham gia chương trình cứu trợ hiện tại."
+            },
+            {
+              "id": "L5-C04",
+              "title": "Ban Cứu trợ · Tài khoản nhận tiền",
+              "summary": "Xác minh tài khoản nhận tiền",
+              "zoomDetail": "BANK-DEMO-005 không thuộc danh sách tiếp nhận của chiến dịch CR-DEMO-2611."
+            },
+            {
+              "id": "L5-C05",
+              "title": "Ban Cứu trợ · Việc sử dụng tiền",
+              "summary": "Xác minh việc sử dụng tiền quyên góp",
+              "zoomDetail": "Chúng tôi chưa có báo cáo giao dịch, thông tin giải ngân hoặc xác nhận từ người thụ hưởng của chiến dịch do Fanpage tổ chức, nên chưa thể xác nhận tiền đã được tiếp nhận và sử dụng như thế nào."
+            }
+          ]
+        }
+      },
+      "verificationNotebook": {
+        "statements": [
+          {
+            "id": 1,
+            "text": "Trận lũ quét đêm 24/11 tại xã Bản Xanh, tỉnh Lào Cai là sự kiện có thật.",
+            "correctAnswer": "verified",
+            "answerLabel": "Đã xác thực",
+            "evidenceNote": "Các nguồn xác nhận cùng sự kiện, thời gian và địa điểm. Ảnh sạt lở phù hợp là căn cứ bổ trợ."
+          },
+          {
+            "id": 2,
+            "text": "Bài viết của tài khoản Sự Thật Mạng phủ nhận toàn bộ vụ lũ quét là thông tin chính xác.",
+            "correctAnswer": "refuted",
+            "answerLabel": "Bị bác bỏ",
+            "evidenceNote": "Bài phản bác phát hiện đúng một số tư liệu cũ. Điều đó không chứng minh vụ lũ đang xét là bịa đặt."
+          },
+          {
+            "id": 3,
+            "text": "Toàn bộ hình ảnh và video trong bài đăng của Fanpage đều được ghi lại tại Bản Xanh vào ngày 25/11/2026.",
+            "correctAnswer": "refuted",
+            "answerLabel": "Bị bác bỏ",
+            "evidenceNote": "Một số tư liệu phù hợp với sự kiện, nhưng các tư liệu khác đã xuất hiện từ năm 2024 hoặc 2023. Chỉ một trường hợp sai ngữ cảnh đã đủ bác bỏ khẳng định về toàn bộ tư liệu."
+          },
+          {
+            "id": 4,
+            "text": "Fanpage Nhịp Cầu Nhân Ái 24h đã hoạt động dưới tên gọi thiện nguyện hiện tại trong nhiều năm.",
+            "correctAnswer": "refuted",
+            "answerLabel": "Bị bác bỏ",
+            "evidenceNote": "Trang mới được tạo 12 ngày và vừa đổi sang tên thiện nguyện. Dữ liệu này chỉ xác định lịch sử của trang dưới tên hiện tại."
+          },
+          {
+            "id": 5,
+            "text": "Công văn đính kèm do UBND xã Bản Xanh phát hành để xác nhận Fanpage Nhịp Cầu Nhân Ái 24h tham gia chiến dịch cứu trợ hiện tại.",
+            "correctAnswer": "refuted",
+            "answerLabel": "Bị bác bỏ",
+            "evidenceNote": "UBND xã xác nhận không phát hành công văn với nội dung và thời gian ghi trên tệp đính kèm. Văn bản cùng số hiệu năm 2025 không đủ để bác bỏ công văn năm 2026."
+          },
+          {
+            "id": 6,
+            "text": "Mã QR trong bài đăng dẫn đến tài khoản tiếp nhận quyên góp được công bố trong thông báo chính thức của địa phương.",
+            "correctAnswer": "refuted",
+            "answerLabel": "Bị bác bỏ",
+            "evidenceNote": "Bài kêu gọi cho thấy mã QR được đăng ở đâu. Kết quả kiểm tra QR xác định người thụ hưởng và mã tài khoản để đối chiếu với kênh đã công bố."
+          },
+          {
+            "id": 7,
+            "text": "Minh Trí đã xác minh thông tin tài khoản quyên góp trước khi chia sẻ bài viết.",
+            "correctAnswer": "insufficient_evidence",
+            "answerLabel": "Chưa đủ căn cứ",
+            "evidenceNote": "Bài chia sẻ dẫn lại lời kêu gọi. Hồ sơ chưa cho biết Minh Trí có đối chiếu thông tin tài khoản quyên góp trước khi chia sẻ hay không."
+          },
+          {
+            "id": 8,
+            "text": "Số tiền quyên góp đã được chuyển đến đúng đối tượng cần hỗ trợ.",
+            "correctAnswer": "insufficient_evidence",
+            "answerLabel": "Chưa đủ căn cứ",
+            "evidenceNote": "Thiếu sao kê giao dịch, báo cáo giải ngân và xác nhận của người thụ hưởng. QR chỉ cho biết tài khoản được chỉ định, chưa cho biết tiền đã được chuyển hay sử dụng thế nào."
+          }
+        ],
+        "finalVerdict": {
+          "conclusions": {
+            "options": [
+              [
+                "APPROVE",
+                "Sự kiện xác thực — Chiến dịch hợp lệ."
+              ],
+              [
+                "UNVERIFIED",
+                "Sự kiện xác thực — Chiến dịch chưa được xác minh."
+              ],
+              [
+                "FALSE_EVENT",
+                "Sự kiện giả mạo — Chiến dịch giả mạo."
+              ],
+              [
+                "DENY",
+                "Sự kiện xác thực — Chiến dịch giả mạo thông tin xác nhận."
+              ]
+            ],
+            "correctId": "DENY"
+          },
+          "debriefing": "Trận lũ quét tại Bản Xanh là sự kiện có thật. Tuy nhiên, bài đăng kêu gọi quyên góp chứa tư liệu sai ngữ cảnh, công văn xác nhận không do đơn vị có thẩm quyền phát hành và tài khoản nhận tiền không trùng với kênh cứu trợ chính thức. Có đủ căn cứ bác bỏ thông tin xác nhận chiến dịch được địa phương công nhận. Tuy nhiên, chưa đủ căn cứ xác định tiền quyên góp đã được tiếp nhận, sử dụng hoặc chiếm đoạt như thế nào."
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-# SCAM SHIFT v0.2.3
+# SCAM SHIFT v0.3
 
-Trò chơi điều tra an toàn số bằng tiếng Việt. Chapter 01 gồm năm hồ sơ, một vụ luyện tập riêng và báo cáo nghiệp vụ sau mỗi quyết định. Nội dung và ứng dụng trong game đều dùng dữ liệu hư cấu.
+Trò chơi điều tra an toàn số bằng tiếng Việt. Chapter 01 gồm Tuition Trap, Dream Job, Identity Theft, Familiar Stranger và Viral Illusion, một vụ luyện tập riêng và báo cáo nghiệp vụ sau mỗi quyết định. Nội dung và ứng dụng trong game đều dùng dữ liệu hư cấu.
 
 ## Chạy trên Windows
 
@@ -26,13 +26,21 @@ pnpm run build
 
 Chọn **Hướng dẫn** để thực hành trọn một lượt với hồ sơ thư viện, hoặc chọn **Bắt đầu** để vào ca trực. Mỗi tài liệu đã đọc sẽ xuất hiện trong sổ tay. Đánh giá từng lời khai, chọn một hoặc nhiều tài liệu, nhận định được ghi tự động, sau đó chọn quyết định. Kết luận với dữ liệu còn thiếu cần một lần xác nhận trước khi nộp.
 
-Mỗi hồ sơ chính thức tối đa 100 điểm. Quyết định chiếm 40 điểm, kiểm chứng 30 và quy trình điều tra 30. Hướng dẫn người dân nằm cuối báo cáo sau khi chấm. Các báo cáo đã nộp từ v0.2 giữ thang điểm gốc. Sổ tay và nhật ký nguồn tính theo tài liệu duy nhất. Báo cáo đánh dấu riêng các phê duyệt nguy hiểm. Hồ sơ luyện tập có báo cáo mẫu và nằm ngoài tổng 500 điểm.
+Mỗi hồ sơ chính thức tối đa 100 điểm. Quyết định chiếm 40 điểm, kiểm chứng 30 và quy trình điều tra 30. Trong 30 điểm điều tra, 20 dựa trên các nhóm nguồn đã mở và 10 dựa trên nhận định đúng có đủ căn cứ. Hướng dẫn người dân nằm cuối báo cáo sau khi chấm. Sổ tay và nhật ký nguồn tính theo tài liệu duy nhất. Báo cáo đánh dấu riêng các phê duyệt nguy hiểm. Hồ sơ luyện tập có báo cáo mẫu và nằm ngoài tổng 500 điểm.
+
+## Hồ sơ vụ việc và tiến trình
+
+**Bắt đầu** mở Case Archive. Vụ đầu tiên luôn có thể chơi, các vụ tiếp theo mở sau khi nộp báo cáo vụ trước. Có thể chơi lại hoặc tiếp tục từng vụ. Chọn **Tiếp tục** ngay trên hồ sơ đang chơi để mở lại tiến trình.
+
+Điểm cao nhất và điểm lượt gần nhất được lưu riêng. Tổng điểm ca trực cộng điểm của lượt gần nhất từ mỗi vụ. Hoàn thành luyện tập không mở khóa vụ chính.
 
 ## Tiến trình và tương thích
 
-`scam-shift.v2` lưu nhận định và căn cứ, nguồn đã đọc, lựa chọn xử lý và báo cáo. Bản đầu tiên được đọc tự động từ `scam-shift.v1` nếu cùng nguồn gốc trình duyệt. Bản lưu cũ được giữ lại. Báo cáo cũ được quy đổi sang thang mới từ căn cứ và quyết định còn lưu, vì vậy điểm có thể thay đổi. Hướng dẫn an toàn và lịch sử nguồn trước đây chỉ có dữ liệu một phần.
+Bộ hồ sơ mới dùng khóa trình duyệt `scam-shift.chapter01.v2`. Nếu có bản lưu của bộ hồ sơ trước hoặc v0.1–v0.3, trò chơi yêu cầu xác nhận trước khi bắt đầu bộ mới và giữ nguyên các khóa cũ. Điểm, đáp án và nhận định cũ không chuyển sang kịch bản mới.
 
-Dùng cùng trình duyệt và địa chỉ để tiếp tục. `localhost`, `127.0.0.1`, cổng khác nhau và bản Sites có vùng lưu riêng. Khi tải lại, **Tiếp tục** khôi phục hồ sơ ở sổ tay. Màn hình đang mở trong từng ứng dụng có trạng thái riêng trong phiên chơi.
+Ma trận dùng trong kiểm thử có tại [CHAPTER01.md](CHAPTER01.md). Tệp chứa đáp án cho cả năm vụ.
+
+Dùng cùng trình duyệt và địa chỉ để tiếp tục. `localhost`, `127.0.0.1`, cổng khác nhau và bản Sites có vùng lưu riêng. Khi tải lại, mở Case Archive và chọn **Tiếp tục** trên hồ sơ đang chơi để khôi phục sổ tay. Màn hình đang mở trong từng ứng dụng có trạng thái riêng trong phiên chơi.
 
 ## Mã nguồn
 
@@ -40,10 +48,11 @@ Dùng cùng trình duyệt và địa chỉ để tiếp tục. `localhost`, `12
 - `investigation.tsx` chứa sổ tay và báo cáo sau xử lý.
 - `scoring.ts` chấm điểm và mô tả tiêu chí của từng vụ.
 - `simulators.tsx` chứa các ứng dụng ngoại tuyến.
-- `cases.ts` chứa hồ sơ, tài liệu và lời khai.
+- `levels.json` giữ nguyên dữ liệu năm vụ đã cung cấp.
+- `chapter.ts` chuyển dữ liệu JSON sang giao diện và liên kết căn cứ với lời khai.
+- `chapter-tools.tsx` hiển thị công cụ theo tài liệu của từng vụ.
+- `cases.ts` xuất bộ vụ chính và dữ liệu luyện tập.
 - `style.css` chứa giao diện menu, bàn trực và ứng dụng.
 
-Bản Sites đang sử dụng vẫn là v0.1. Bản v0.2.3 nằm trong workspace. Bản sao mã nguồn và build v0.1 được giữ tại `.site-publish/v0.1`.
-
-
+Bản Sites đang sử dụng vẫn là v0.1. Bản v0.3 nằm trong workspace. Bản sao mã nguồn và build v0.1 được giữ tại `.site-publish/v0.1`.
 
