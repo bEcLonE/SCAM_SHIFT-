@@ -13,24 +13,6 @@ export function GuidanceList({steps}:{steps:GuidanceStep[]}) {
     <li key={step.title}><strong>{step.title}</strong>{step.text}</li>)}</ol>
 }
 
-function ClaimScore({entry}:{entry:ReturnType<typeof evaluate>['claims'][number]}) {
-  const answerLabel=entry.finding.status==='UNASSESSED'?'Chưa chọn nhận định':entry.correct?'Đáp án phù hợp':'Nhận định chưa phù hợp'
-  const evidenceLabel=entry.evidencePoints===entry.evidenceMax?'Đủ căn cứ phù hợp'
-    : entry.evidencePoints===0?'Thiếu căn cứ phù hợp':'Ghi nhận một phần căn cứ'
-  return <section className="claim-score-panel">
-    <header><strong>Kết quả kiểm chứng</strong><b><CountUp value={entry.points} format={formatPoints}/>/{formatPoints(entry.max)}</b></header>
-    <div className="claim-score-columns">
-      <div data-full={entry.correct}><span>Điểm nhận định</span><b><CountUp value={entry.answerPoints} format={formatPoints}/>/{formatPoints(entry.answerMax)}</b>
-        <AnimatedProgress label="Điểm nhận định" value={entry.answerPoints} max={entry.answerMax}/><small>{answerLabel}</small>
-      </div>
-      <div data-full={entry.evidencePoints===entry.evidenceMax}><span>Điểm căn cứ</span><b><CountUp value={entry.evidencePoints} format={formatPoints}/>/{formatPoints(entry.evidenceMax)}</b>
-        <AnimatedProgress label="Điểm căn cứ" value={entry.evidencePoints} max={entry.evidenceMax}/><small>{evidenceLabel}</small>
-      </div>
-    </div>
-    {entry.deduction>0 && <p>Trừ {formatPoints(entry.deduction)} điểm căn cứ do có tài liệu không liên quan.</p>}
-  </section>
-}
-
 export const statuses: Record<Status, string> = { UNASSESSED:'Chưa đánh giá', CONFIRMED:'Đã xác thực', REFUTED:'Bị bác bỏ', INCONCLUSIVE:'Chưa đủ căn cứ' }
 export const verdicts: Record<'APPROVE'|'VERIFY'|'DENY',string> = {
   APPROVE:'Cho phép thực hiện yêu cầu.', VERIFY:'Tạm dừng để tiếp tục xác minh.', DENY:'Từ chối yêu cầu hiện tại.'
@@ -117,13 +99,7 @@ export function AfterAction({game,index,code,report,practice,unlockLabel,onNext,
 
   const score = evaluate(game,index,report)
   const [filter,setFilter]=useState('all')
-  const [expanded,setExpanded]=useState<Record<number,boolean>>({})
   const brief = briefs[index]
-  const names = (ids:string[]) => ids.map(id => game.evidence[id]?.title ?? id).join(', ')
-  const groupNames = (groups:string[][]) => groups.map(group => {
-    const alternatives=group.map(id=>names([id])).join(' hoặc ')
-    return groups.length>1 && group.length>1 ? `(${alternatives})` : alternatives
-  }).join(' + ')
   return <main className="interstitial report aar case-report">
     <article className="report-file">
     <section className="aar-overview report-paper" aria-label="Tóm tắt vụ việc">
@@ -162,7 +138,7 @@ export function AfterAction({game,index,code,report,practice,unlockLabel,onNext,
     </section>}
     <section className="aar-claims">
       <header className="claim-report-heading"><h2>Phân tích từng lời khẳng định</h2>
-        <label>Lọc kết quả <select value={filter} onChange={event=>{setFilter(event.target.value);setExpanded({})}}>
+        <label>Lọc kết quả <select value={filter} onChange={event=>setFilter(event.target.value)}>
           <option value="all">Tất cả</option><option value="full">Đúng và đủ căn cứ</option>
           <option value="partial">Đúng, cần xem lại căn cứ</option><option value="wrong">Nhận định sai</option>
           <option value="skipped">Chưa nhận định</option>
@@ -171,17 +147,14 @@ export function AfterAction({game,index,code,report,practice,unlockLabel,onNext,
       <div className="claim-report-list" key={filter}>
       {game.claims.map((claim,i) => {
         const entry = score.claims[i]
-        const [analysis,risk] = brief.analysis[i]
+        const [analysis] = brief.analysis[i]
         const state=entry.finding.status==='UNASSESSED'?'skipped':!entry.correct?'wrong':entry.supported?'full':'partial'
         if(filter!=='all' && filter!==state) return null
         const icon=state==='full'?'check':state==='wrong'?'cross':state==='partial'?'warning':'document'
         const outcome = state === 'skipped' ? 'Chưa thực hiện kiểm chứng'
           : !entry.correct ? 'Nhận định sai' : entry.supported ? 'Đúng và đủ căn cứ'
           : entry.missing.length ? 'Đúng nhưng thiếu căn cứ phù hợp' : 'Đủ căn cứ, có tài liệu không liên quan'
-        return <details className="aar-claim claim-report-card" data-result={state} key={claim.text} onToggle={event=>{
-          const open=event.currentTarget.open
-          setExpanded(current=>current[i]===open ? current : {...current,[i]:open})
-        }}>
+        return <details className="aar-claim claim-report-card" data-result={state} key={claim.text}>
           <summary><span className="claim-report-number">{String(i+1).padStart(2,'0')}</span>
             <span><strong>{claim.text}</strong><small><Icon name={icon}/>{outcome}</small></span>
             <span className="claim-report-total"><b>{formatPoints(entry.points)}/{formatPoints(entry.max)}</b><small>Điểm</small></span>
@@ -194,29 +167,7 @@ export function AfterAction({game,index,code,report,practice,unlockLabel,onNext,
               </div>
               <p><Icon name={state==='skipped'?'document':entry.correct?'check':'cross'}/>{state==='skipped'?'Bạn chưa đưa ra nhận định.':entry.correct?'Bạn đã đưa ra nhận định phù hợp.':'Nhận định của bạn chưa phù hợp.'}</p>
             </section>
-            <p><strong>Kết quả và cách đối chiếu:</strong> {statuses[claim.status]}. {analysis}</p>
-            {risk && <p><strong>Rủi ro trong kịch bản:</strong> {risk}</p>}
-            <dl className="claim-source-cards">
-              <div><dt><Icon name="document"/>Tài liệu bạn dùng</dt><dd>{names(entry.finding.sources) || 'Chưa chọn tài liệu.'}</dd></div>
-              <div data-kind="valid"><dt><Icon name="shield"/>Căn cứ hợp lệ</dt><dd>{(entry.sets ? entry.sets.map(set=>set.map(id=>names([id])).join(' + ')).join(' hoặc ') : groupNames(entry.groups)) || 'Hồ sơ không có tài liệu đủ để kết luận.'}</dd></div>
-              {entry.supportingSources.length>0 && <div data-kind="support"><dt><Icon name="directory"/>Căn cứ bổ trợ</dt><dd>{names(entry.supportingSources)}{entry.supporting.length>0 && <> · Đã dùng: {names(entry.supporting)}</>}</dd></div>}
-              {entry.missing.length>0 && <div data-kind="missing"><dt><Icon name="warning"/>Căn cứ còn thiếu</dt><dd>
-                {entry.missingOptions && entry.missingOptions.length>1 ? <>
-                  {entry.relevant.length===0 ? 'Chưa có căn cứ chính. ' : ''}Bổ sung theo một trong các cách sau
-                  <ul>{entry.missingOptions.map(option=><li key={option.join(',')}>{option.map(id=>names([id])).join(' + ')}</li>)}</ul>
-                </> : entry.missingOptions?.[0]?.map(id=>names([id])).join(' + ') ?? groupNames(entry.missing)}
-              </dd></div>}
-              {entry.rubric?.limits && <div><dt>Thông tin cần có để kết luận chắc chắn hơn</dt><dd>{entry.rubric.limits.join(' · ')}</dd></div>}
-              {entry.extra.length > 0 && <div data-kind="extra"><dt><Icon name="cross"/>Tài liệu không liên quan</dt><dd>{names(entry.extra)}</dd></div>}
-            </dl>
-            <dl className="aar-sources">
-              {(entry.sets ? entry.relevant.map(id=>[id]) : entry.groups).map((group,groupIndex) => {
-                const id = group.find(source => entry.relevant.includes(source)) ?? group.find(source => report.found.includes(source)) ?? group[0]
-                return <div className="report-excerpt" key={groupIndex}><dt>{names([id])}</dt><dd>{game.evidence[id].text}</dd></div>
-              })}
-            </dl>
-            {!practice && expanded[i] && <ClaimScore entry={entry}/>}
-            {entry.finding.reason.trim() && <p>Ghi chú của bạn · {entry.finding.reason}</p>}
+            <p><strong>Kết quả và cách đối chiếu</strong><br/>{analysis}</p>
           </div>
         </details>
       })}

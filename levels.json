@@ -82,14 +82,14 @@
             "text": "Email thông báo được gửi từ địa chỉ email chính thức của nhà trường.",
             "correctAnswer": "refuted",
             "answerLabel": "Bị bác bỏ",
-            "evidenceNote": "Email sử dụng đuôi @gmail.com (khtc.hcmute-edu.vn@gmail.com) ở tab Điện thoại, trái với đuôi @hcmute.edu.vn ở tab Trình duyệt và Danh bạ."
+            "evidenceNote": "Mở email ở tab Điện thoại và đọc địa chỉ trong dòng Từ. Phần sau dấu @ của khtc.hcmute-edu.vn@gmail.com là gmail.com. Đối chiếu với địa chỉ của Phòng Kế hoạch – Tài chính trong Danh bạ hoặc tên miền email cán bộ trên Cổng thông tin Sinh viên. Địa chỉ gửi thư không thuộc tên miền hcmute.edu.vn của trường."
           },
           {
             "id": 3,
             "text": "Sinh viên đang có khoản công nợ học phí 2.450.000 đ trên hệ thống trường.",
             "correctAnswer": "refuted",
             "answerLabel": "Bị bác bỏ",
-            "evidenceNote": "Tra cứu trên Cổng thông tin sinh viên ở tab Trình duyệt ghi rõ công nợ là 0 đ."
+            "evidenceNote": "Email yêu cầu nộp 2.450.000 đ. Mở Cổng thông tin Sinh viên, kiểm tra đúng MSSV 25110482 và học kỳ, rồi đối chiếu số tiền. Cổng ghi cả học phí bổ sung và công nợ hiện tại đều là 0 đ."
           },
           {
             "id": 4,
@@ -344,7 +344,7 @@
             "text": "Mục Thẻ BHYT trên ứng dụng VNeID của anh Nam thực sự đang ở trạng thái chờ xác thực.",
             "correctAnswer": "verified",
             "answerLabel": "Đã xác thực",
-            "evidenceNote": "Ảnh chụp VNeID và phản hồi hỗ trợ về trạng thái BHYT đều ghi nhận yêu cầu của anh Nam đang chờ xác thực."
+            "evidenceNote": "Mở tab Thẻ BHYT trong ảnh VNeID anh Nam cung cấp và đọc trạng thái của yêu cầu gửi ngày 24/11. Đối chiếu với mục Trạng thái BHYT trong phản hồi hỗ trợ. Cả hai nguồn đều cho thấy hồ sơ đang chờ xác thực."
           },
           {
             "id": 3,
@@ -666,7 +666,7 @@
             "text": "Trận lũ quét đêm 24/11 tại xã Bản Xanh, tỉnh Lào Cai là sự kiện có thật.",
             "correctAnswer": "verified",
             "answerLabel": "Đã xác thực",
-            "evidenceNote": "Các nguồn xác nhận cùng sự kiện, thời gian và địa điểm. Ảnh sạt lở phù hợp là căn cứ bổ trợ."
+            "evidenceNote": "Đối chiếu ngày, địa điểm và loại sự kiện trong bản tin địa phương với phản hồi Ban Cứu trợ về sự kiện. Hai nguồn đều xác nhận có lũ quét đêm 24/11 tại xã Bản Xanh. Ảnh sạt lở có thể bổ sung bối cảnh."
           },
           {
             "id": 2,
@@ -680,7 +680,7 @@
             "text": "Toàn bộ hình ảnh và video trong bài đăng của Fanpage đều được ghi lại tại Bản Xanh vào ngày 25/11/2026.",
             "correctAnswer": "refuted",
             "answerLabel": "Bị bác bỏ",
-            "evidenceNote": "Một số tư liệu phù hợp với sự kiện, nhưng các tư liệu khác đã xuất hiện từ năm 2024 hoặc 2023. Chỉ một trường hợp sai ngữ cảnh đã đủ bác bỏ khẳng định về toàn bộ tư liệu."
+            "evidenceNote": "So sánh chú thích Bản Xanh, 25/11/2026 trên bài đăng với ngày và địa điểm trong kết quả truy xuất. Ảnh nhà dân ngập từng xuất hiện ở Yên Bái năm 2024, còn video phỏng vấn thuộc bản tin hỏa hoạn ở Đắk Lắk năm 2023. Một trường hợp sai ngữ cảnh đã đủ bác bỏ chữ toàn bộ."
           },
           {
             "id": 4,
@@ -701,7 +701,7 @@
             "text": "Mã QR trong bài đăng dẫn đến tài khoản tiếp nhận quyên góp được công bố trong thông báo chính thức của địa phương.",
             "correctAnswer": "refuted",
             "answerLabel": "Bị bác bỏ",
-            "evidenceNote": "Bài kêu gọi cho thấy mã QR được đăng ở đâu. Kết quả kiểm tra QR xác định người thụ hưởng và mã tài khoản để đối chiếu với kênh đã công bố."
+            "evidenceNote": "Lấy mã QR ngay trong bài kêu gọi và mở kết quả kiểm tra. Mã dẫn đến tài khoản cá nhân DO HOANG PHUC, mã BANK-DEMO-005. Đối chiếu với thông báo tiếp nhận ủng hộ hoặc phản hồi Ban Cứu trợ về tài khoản nhận tiền. Kênh công bố ghi UBND xã Bản Xanh, mã UBND BAN XANH."
           },
           {
             "id": 7,

@@ -592,29 +592,13 @@ button.primary:active:not(:disabled){background-color:#edc37b}
 .claim-report-card .claim-report-total small{color:#becbd5;font-size:.68rem}
 .claim-report-card .aar-claim-body{padding:.3rem .75rem .8rem}
 .claim-answer-panel{background:#ebe5d5;color:#34434c;padding:.65rem;border-radius:7px;margin:.35rem 0 .75rem}
-.claim-answer-columns,.claim-source-cards,.claim-score-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.claim-answer-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
 .claim-answer-columns>div{padding:.55rem .65rem;border:1px solid #b6a98d;border-radius:6px;background:#f8f4ea}
 .claim-answer-columns>div:last-child{background:#dcebdd;border-color:#88a992;color:#28563d}
 .claim-answer-columns small{display:block;text-transform:uppercase;font-size:.67rem;font-weight:750;margin-bottom:.2rem}
 .claim-answer-panel p{display:flex;justify-content:center;align-items:center;gap:.35rem;margin:.55rem 0 0;font-size:.85rem;color:#28563d}
 .claim-answer-panel[data-result=wrong] p{color:#8b302b}
 .claim-answer-panel[data-result=skipped] p{color:#43515a}
-.claim-source-cards{margin:.65rem 0}
-.claim-source-cards>div{--source:#bdc9d3;border:1px solid #526373;border-radius:6px;padding:.55rem .65rem;background:#16232f;overflow-wrap:anywhere}
-.claim-source-cards [data-kind=valid]{--source:#8adeb5;border-color:#427b68}
-.claim-source-cards [data-kind=support]{--source:#a1d5f4;border-color:#4c7896}
-.claim-source-cards [data-kind=missing]{--source:#ffcf88;border-color:#a98447}
-.claim-source-cards [data-kind=extra]{--source:#ffaaa2;border-color:#9a605b}
-.claim-source-cards dt{display:flex;align-items:center;gap:.3rem;color:var(--source);font-weight:750}
-.claim-source-cards dd{margin:.35rem 0 0}
-.claim-score-panel{background:#14212b;border:1px solid #405160;border-radius:7px;padding:.65rem .75rem;margin-top:.65rem}
-.claim-score-panel header{display:flex;justify-content:space-between;gap:.45rem;margin-bottom:.55rem}
-.claim-score-panel header b,.claim-score-columns>div{color:var(--gold)}
-.claim-score-columns>div[data-full=true]{color:#80dbb3}
-.claim-score-columns>div[data-full=true] .animated-progress>span{background:#80dbb3}
-.claim-score-columns b,.claim-score-columns small{display:block}
-.claim-score-columns b{font-size:1.12rem;margin:.15rem 0}
-.claim-score-columns small{margin-top:.3rem}
 @media(prefers-reduced-motion:no-preference){
   .claim-report-list{animation:desk-reveal 170ms ease-out}
   .aar .claim-report-card[open] .aar-claim-body{animation:claim-detail-enter 230ms ease-out both}
@@ -622,7 +606,7 @@ button.primary:active:not(:disabled){background-color:#edc37b}
 }
 @keyframes claim-detail-enter{from{opacity:0;clip-path:inset(0 0 22% 0)}to{opacity:1;clip-path:inset(0)}}
 @media(max-width:480px){
-  .claim-source-cards,.claim-answer-columns{grid-template-columns:1fr}
+  .claim-answer-columns{grid-template-columns:1fr}
   .aar .claim-report-card>summary{gap:.35rem;padding:.45rem}
   .claim-report-number,.claim-report-total{padding:.3rem;min-width:0}
 }
