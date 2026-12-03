@@ -5,6 +5,7 @@ import type { Case, Status, Verdict } from './cases'
 export type Finding = { status: Status; sources: string[]; reason: string }
 export type Submission = { findings: Finding[]; verdict: Verdict; advice?: number; found: string[]; legacy?: boolean }
 export const unassessed = (): Finding => ({status:'UNASSESSED',sources:[],reason:''})
+export const viralDocumentConfirmation = 'L5-C03'
 
 type Brief = {steps:string[][]; required:Partial<Record<number,string[][]>>; guidance:GuidanceStep[]; consequence:string; summary:string[]; analysis:[string,string][]; rubrics?:ClaimRubric[]; supporting?:Partial<Record<number,string[]>>}
 
@@ -76,11 +77,12 @@ export function evaluate(game: Case, index: number, submission: Submission) {
   const unsafe = !practice && (submission.verdict === 'PAY_NOW' || submission.verdict === 'ACCUSE' || (submission.verdict === 'APPROVE' && game.verdict !== 'APPROVE'))
   const decisionMax = practice ? 40 : 20
   const verificationMax = practice ? 30 : 50
-  const decision = submission.verdict === game.verdict ? decisionMax : 0
+  const decisionEvidenceMissing = game.caseId==='CASE-005' && !collected.has(viralDocumentConfirmation)
+  const decision = submission.verdict === game.verdict && !decisionEvidenceMissing ? decisionMax : 0
   const advice = 0
   const total = verification + investigation + decision
   const grade = total >= 90 ? 'S' : total >= 80 ? 'A' : total >= 65 ? 'B' : total >= 50 ? 'C' : 'D'
-  return {claims,found,verification,verificationMax,investigation,investigationMax,decision,decisionMax,advice,total,grade,unsafe,practice,
+  return {claims,found,verification,verificationMax,investigation,investigationMax,decision,decisionMax,decisionEvidenceMissing,advice,total,grade,unsafe,practice,
     accuracy:claims.reduce((sum,claim)=>sum+claim.answerPoints,0),
     evidence:claims.reduce((sum,claim)=>sum+claim.evidencePoints,0)}
 }

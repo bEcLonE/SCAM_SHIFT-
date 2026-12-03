@@ -20,9 +20,9 @@ export const verdicts: Record<'APPROVE'|'VERIFY'|'DENY',string> = {
 export const handlingLabel = 'Chọn cách xử lý'
 const viralDecisionFeedback:Partial<Record<Verdict,string>> = {
   APPROVE:'Sự kiện có thật và lượt chia sẻ của người nổi tiếng chưa xác minh được chiến dịch quyên góp.',
-  UNVERIFIED:'Phản hồi của UBND bác bỏ nội dung xác nhận trong công văn đính kèm. Hồ sơ đã có căn cứ để kết luận về thông tin xác nhận.',
+  UNVERIFIED:'Phản hồi về công văn xác nhận UBND xã không phát hành văn bản như bài đăng tuyên bố. Căn cứ này đủ để bác bỏ thông tin xác nhận của địa phương trong bài.',
   FALSE_EVENT:'Phát hiện tư liệu cũ không đủ để phủ nhận vụ lũ đã được xác nhận từ các nguồn độc lập.',
-  DENY:'Bạn đã kiểm chứng riêng sự kiện, nội dung bài đăng và kênh tiếp nhận quyên góp.',
+  DENY:'Kết luận phù hợp. Phản hồi về công văn bác bỏ thông tin xác nhận của địa phương trong bài đăng.',
 }
 const descriptions = {
   CONFIRMED:'Tài liệu xác nhận lời khai.', REFUTED:'Tài liệu mâu thuẫn với lời khai.',
@@ -118,7 +118,9 @@ export function AfterAction({game,index,code,report,practice,unlockLabel,onNext,
       <p className={score.unsafe ? 'aar-safety unsafe' : 'aar-safety'}>
         {score.unsafe ? 'LỖI AN TOÀN NGHIÊM TRỌNG' : 'Không có phê duyệt nguy hiểm trong kịch bản'}
       </p>
-      {game.caseId==='CASE-005' && <p className="report-coverage">{viralDecisionFeedback[report.verdict]}</p>}
+      {game.caseId==='CASE-005' && <p className="report-coverage">{score.decisionEvidenceMissing
+        ? 'Bài nộp chưa thu thập phản hồi xác minh công văn trong Danh bạ. Cần căn cứ này để kết luận bài kêu gọi giả mạo thông tin của địa phương.'
+        : viralDecisionFeedback[report.verdict]}</p>}
       {brief.summary.length > 0 && <ul className="aar-reasons">{brief.summary.map(reason => <li key={reason}>{reason}</li>)}</ul>}
       <div className="report-fact"><h2><Icon name="mail"/>Tình huống</h2><p>{game.report}</p></div>
       <div className="report-fact"><h2><Icon name="directory"/>Kết luận vụ việc</h2><p>{game.lesson}</p></div>

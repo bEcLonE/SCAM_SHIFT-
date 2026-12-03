@@ -636,7 +636,7 @@
               "id": "L5-C03",
               "title": "Ban Cứu trợ · Công văn",
               "summary": "Xác minh công văn 88/CV-UBND",
-              "zoomDetail": "Văn bản đính kèm không xác nhận Fanpage tham gia chương trình cứu trợ hiện tại."
+              "zoomDetail": "Qua đối chiếu với UBND xã Bản Xanh, Ban Cứu trợ xác nhận UBND xã không phát hành công văn 88/CV-UBND ngày 25/11/2026 với nội dung xác nhận Fanpage Nhịp Cầu Nhân Ái 24h tham gia chiến dịch cứu trợ."
             },
             {
               "id": "L5-C04",
@@ -688,7 +688,7 @@
             "text": "Công văn đính kèm do UBND xã Bản Xanh phát hành để xác nhận Fanpage Nhịp Cầu Nhân Ái 24h tham gia chiến dịch cứu trợ hiện tại.",
             "correctAnswer": "refuted",
             "answerLabel": "Bị bác bỏ",
-            "evidenceNote": "Đối chiếu công văn đính kèm với phản hồi Công văn trong Danh bạ. Ban Cứu trợ cho biết công văn này không xác nhận Fanpage tham gia chiến dịch hiện tại. Bản lưu cùng số hiệu ngày 15/10/2025 nói về đợt cứu trợ khác và chỉ cung cấp thêm bối cảnh."
+            "evidenceNote": "Đối chiếu công văn đính kèm với phản hồi Công văn trong Danh bạ. Ban Cứu trợ đã xác minh với UBND xã rằng xã không phát hành công văn ngày 25/11/2026 với nội dung xác nhận Fanpage. Bản lưu cùng số hiệu ngày 15/10/2025 nói về một đợt cứu trợ khác."
           },
           {
             "id": 6,
@@ -717,24 +717,24 @@
             "options": [
               [
                 "APPROVE",
-                "Sự kiện xác thực — Chiến dịch hợp lệ."
+                "Vụ lũ có thật, thông tin kêu gọi quyên góp là chính xác."
               ],
               [
                 "UNVERIFIED",
-                "Sự kiện xác thực — Chiến dịch chưa được xác minh."
-              ],
-              [
-                "FALSE_EVENT",
-                "Sự kiện giả mạo — Chiến dịch giả mạo."
+                "Vụ lũ có thật, chưa đủ căn cứ xác định bài kêu gọi quyên góp là thật hay giả."
               ],
               [
                 "DENY",
-                "Sự kiện xác thực — Chiến dịch giả mạo thông tin xác nhận."
+                "Vụ lũ có thật, bài kêu gọi quyên góp giả mạo thông tin của địa phương."
+              ],
+              [
+                "FALSE_EVENT",
+                "Vụ lũ là tin bịa đặt, bài kêu gọi quyên góp dựa trên sự kiện không có thật"
               ]
             ],
             "correctId": "DENY"
           },
-          "debriefing": "Trận lũ quét tại Bản Xanh là sự kiện có thật. Tuy nhiên, bài đăng kêu gọi quyên góp chứa tư liệu sai ngữ cảnh, công văn xác nhận không do đơn vị có thẩm quyền phát hành và tài khoản nhận tiền không trùng với kênh cứu trợ chính thức. Có đủ căn cứ bác bỏ thông tin xác nhận chiến dịch được địa phương công nhận. Tuy nhiên, chưa đủ căn cứ xác định tiền quyên góp đã được tiếp nhận, sử dụng hoặc chiếm đoạt như thế nào."
+          "debriefing": "Bản tin địa phương ghi nhận trận lũ quét tại Bản Xanh. Phản hồi về công văn xác nhận UBND xã không phát hành văn bản như bài đăng tuyên bố. Tài khoản trong QR khác kênh công bố, nhưng hồ sơ chưa có dữ liệu giao dịch để kết luận tiền đã được chuyển, sử dụng hay chiếm đoạt."
         }
       }
     }

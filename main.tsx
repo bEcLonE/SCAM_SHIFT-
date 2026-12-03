@@ -132,12 +132,13 @@ function App() {
   function submit() {
     if (!session?.verdict) return
     const submission:Submission = {findings:session.findings,verdict:session.verdict,found:session.found}
-    audio.play(submission.verdict===game.verdict?'complete':'error')
+    const result = evaluate(game,index,submission)
+    audio.play(result.decision===result.decisionMax?'complete':'error')
     if (practice) setPracticeReport(submission)
     else {
       if (cases[index+1] && !unlocked(progress,index+1)) {setJustUnlocked(index+1);audio.play('unlock',.46)}
       setProgress(value => changeEntry(value,index,slot => ({
-        latest:submission,best:Math.max(slot.best ?? 0,evaluate(game,index,submission).total)
+        latest:submission,best:Math.max(slot.best ?? 0,result.total)
       })))
     }
     setOverlay(null);setScreen('report')
@@ -232,8 +233,12 @@ function App() {
         </div>
           <div className="handoff">
             {practice && lesson === 7 && <TutorialCue step={8}>{session.verdict ? 'Nộp báo cáo để xem kết quả và cách xử lý phù hợp.' : 'Chọn cách xử lý để trả lời yêu cầu của Trịnh An.'}</TutorialCue>}
-            <label>{handlingLabel}<select aria-label={handlingLabel} data-tutorial-target={!!practice && lesson === 7 && !session.verdict} value={session.verdict} disabled={!!practice && lesson < 7} onChange={event => update(value => ({...value,verdict:event.target.value as Verdict|''}))}>
-              <option value="">Chọn cách xử lý</option>{(Object.keys(game.verdictOptions ?? verdicts) as Verdict[]).map(id => <option key={id} value={id}>{game.verdictOptions?.[id] ?? id}</option>)}</select></label>
+            <label>{game.caseId==='CASE-005' ? 'Kết luận hồ sơ' : handlingLabel}
+              <select data-tutorial-target={!!practice && lesson === 7 && !session.verdict} value={session.verdict} disabled={!!practice && lesson < 7} onChange={event => update(value => ({...value,verdict:event.target.value as Verdict|''}))}>
+                <option value="">{game.caseId==='CASE-005' ? 'Chọn kết luận' : handlingLabel}</option>
+                {(Object.keys(game.verdictOptions ?? verdicts) as Verdict[]).map(id => <option key={id} value={id}>{game.verdictOptions?.[id] ?? id}</option>)}
+              </select>
+            </label>
             <button className="primary full" data-tutorial-target={!!practice && !!session.verdict} disabled={!session.verdict} onClick={() => incomplete ? setOverlay('submit') : submit()}>Nộp báo cáo</button>
           </div>
         </section>
