@@ -1,3 +1,4 @@
+import { ReliefThumbnail } from './relief-thumbnail'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Evidence } from './cases'
@@ -77,26 +78,6 @@ function VerificationTopics({questions,responseLabel,media=false}:{questions:Ver
   </section>
 }
 
-function ReliefThumbnail({scene}:{scene:number}) {
-  const labels=['Đường bị sạt lở','Nhà dân ngập nước','Người dân chờ cứu hộ','Khung hình phỏng vấn']
-  return <svg viewBox="0 0 180 100" role="img" aria-label={labels[scene]}>
-    <path fill="#a6bac0" d="M0 0h180v100H0z"/>
-    <path fill="#4f7267" d="M0 44 42 17l29 23 38-25 71 31v54H0z"/>
-    {scene===0 ? <>
-      <path fill="#9a775b" d="M0 53 95 42l-20 31 48 27H0z"/>
-      <path fill="#4c5357" d="M180 58 111 50l-15 8 45 42h39z"/>
-      <path stroke="#e9cc83" strokeDasharray="8 6" d="m174 66-55-9 41 43"/>
-      <path fill="#654f45" d="m62 59 13-8 12 11-14 8Zm-28 21 17-8 16 8-13 10Z"/>
-    </> : <>
-      <path fill="#648998" d="M0 68q24 7 47 0t47 0 47 0 39 0v32H0z"/>
-      {scene===1 && <path fill="#c6ac8e" stroke="#533e37" strokeWidth="4" d="M20 69V50l25-16 24 16v19Zm80 0V46l27-15 29 15v23Z"/>}
-      {scene===2 && [55,78,106,129].map((x,i)=><g key={x} fill={i%2?'#e5b55d':'#253d4b'}><circle cx={x} cy="53" r="6"/><path d={`M${x-7} 75v-8q7-13 14 0v8z`}/></g>)}
-      {scene===3 && <><path fill="#304c61" d="M48 100V75q13-25 38-25t37 25v25z"/><circle cx="86" cy="41" r="19" fill="#b98f73"/>
-        <circle cx="90" cy="52" r="16" fill="#152331bb"/><path fill="white" d="m86 44 12 8-12 8z"/></>}
-    </>}
-  </svg>
-}
-
 function DonationPattern() {
   const cells=Array.from({length:441},(_,i)=>[i%21,Math.floor(i/21)])
   return <svg viewBox="-2 -2 25 25" role="img" aria-label="Mã QR quyên góp" shapeRendering="crispEdges">
@@ -142,29 +123,22 @@ function SocialShare({rebuttal}:{rebuttal:boolean}) {
 
 const archivedFields:[string,string][] = [['Số văn bản','88/CV-UBND'],['Ngày ban hành','15/10/2025'],['Đơn vị được xác nhận','Hội Chữ thập đỏ tỉnh'],['Mục đích','Tiếp nhận hàng cứu trợ tháng 10/2025']]
 
-function RecordLookup({collect,archive=false,confirmation}:{collect:()=>void;archive?:boolean;confirmation?:VerificationQuestion}) {
+function RecordLookup({collect,archive=false}:{collect:()=>void;archive?:boolean}) {
   const [code,setCode]=useState('')
-  const [result,setResult]=useState<'match'|'missing'|'verified'|null>(null)
+  const [result,setResult]=useState<'match'|'missing'|null>(null)
   return <form className="hospital-lookup" onSubmit={event=>{
     event.preventDefault()
     const matches=code.trim().toUpperCase()===(archive?'88/CV-UBND':hospitalVoucher)
-    if(archive && matches){
-      setResult('verified')
-      if(confirmation && !confirmation.collected) confirmation.collect()
-      return
-    }
     setResult(matches?'match':'missing')
     if(matches) collect()
   }}>
     <h4>{archive?'Tra cứu bản lưu văn bản':'Tra cứu phiếu tạm ứng viện phí'}</h4>
     <label>{archive?'Số công văn':'Mã phiếu viện phí'} <input value={code} required onChange={event=>{setCode(event.target.value);setResult(null)}} /></label>
     <button type="submit">{archive?'Tra cứu văn bản':'Tra cứu'}</button>
-    {result==='match' && <section className="artifact-section"><h4>Kết quả tra cứu</h4><Rows fields={hospitalLookup}/><small role="status">Đã thu thập kết quả tra cứu</small></section>}
-    {result==='verified' && <section className="artifact-section">
-      <h4>Kết quả tra cứu năm 2026</h4>
-      <p role="status">Không tìm thấy văn bản ngày 25/11/2026 có nội dung như công văn đính kèm.</p>
-      {confirmation && <><h4>Phản hồi từ đơn vị ban hành</h4><p>{confirmation.doc.text}</p></>}
-      <details onToggle={event=>{if(event.currentTarget.open)collect()}}><summary>Văn bản cùng số hiệu năm 2025</summary><Rows fields={archivedFields}/></details>
+    {result==='match' && <section className="artifact-section" aria-live={archive?'polite':undefined}>
+      <h4>{archive?'Văn bản năm 2025':'Kết quả tra cứu'}</h4>
+      <Rows fields={archive?archivedFields:hospitalLookup}/>
+      {!archive && <small role="status">Đã thu thập kết quả tra cứu</small>}
     </section>}
     {result==='missing' && <p role="status">{archive?'Không tìm thấy hồ sơ khớp tiêu chí tra cứu.':'Không tìm thấy phiếu viện phí. Vui lòng kiểm tra lại mã phiếu.'}</p>}
   </form>
@@ -183,7 +157,7 @@ function DonationQr({collect}:{collect:()=>void}) {
   </div>
 }
 
-function ArtifactBody({doc,artifact,onVerify,archiveConfirmation}:{doc:Evidence;artifact:Artifact;onVerify:()=>void;archiveConfirmation?:VerificationQuestion}) {
+function ArtifactBody({doc,artifact,onVerify}:{doc:Evidence;artifact:Artifact;onVerify:()=>void}) {
   const [section,setSection] = useState(0)
   const [showVerification,setShowVerification] = useState(false)
   if (artifact.kind === 'chat') return <figure className="artifact-chat">
@@ -221,7 +195,7 @@ function ArtifactBody({doc,artifact,onVerify,archiveConfirmation}:{doc:Evidence;
       </nav>}
       <Rows fields={artifact.fields} paragraphs={artifact.paragraphs}/>
       {doc.id==='L4-B01' && <RecordLookup collect={onVerify}/>}
-      {doc.id==='L5-B04' && <RecordLookup collect={onVerify} archive confirmation={archiveConfirmation}/>}
+      {doc.id==='L5-B04' && <RecordLookup collect={onVerify} archive/>}
       {doc.id==='L5-M02' && <DonationQr collect={onVerify}/>}
       {doc.id==='L4-M01' && <details className="call-transcript">
         <summary>Xem nội dung cuộc gọi</summary>
@@ -247,6 +221,7 @@ function ArtifactBody({doc,artifact,onVerify,archiveConfirmation}:{doc:Evidence;
       </>}
       {current && (doc.id==='L5-P01' && section===0 ? <FundraiserPost/> : doc.id==='L5-B03' ? <SocialShare rebuttal={section===1}/> :
         <section className="artifact-section"><h4>{current.label}</h4><Rows fields={current.fields} paragraphs={current.paragraphs}/></section>)}
+      {doc.id==='L5-B02' && <footer className="relief-seal"><span>UBND xã Bản Xanh<strong>Bản chính thức</strong></span></footer>}
       {doc.stampText && <footer className="artifact-signature">
         {doc.id==='L2-D02' ? <><span>Đại diện bên A<i>Trần Minh Anh</i></span><span>Đại diện bên B<i>Chưa ký</i></span></> :
           artifact.kind === 'paper' && <span>Ký xác nhận<i aria-hidden="true">N. H.</i></span>}
@@ -256,7 +231,7 @@ function ArtifactBody({doc,artifact,onVerify,archiveConfirmation}:{doc:Evidence;
   </article>
 }
 
-export function EvidencePreview({doc,label='Phóng to chi tiết',onOpen,isNew=false,questions,archiveConfirmation,row=false,guided=false}:{doc:Evidence;label?:string;onOpen?:()=>void;isNew?:boolean;questions?:VerificationQuestion[];archiveConfirmation?:VerificationQuestion;row?:boolean;guided?:boolean}) {
+export function EvidencePreview({doc,label='Phóng to chi tiết',onOpen,isNew=false,questions,row=false,guided=false}:{doc:Evidence;label?:string;onOpen?:()=>void;isNew?:boolean;questions?:VerificationQuestion[];row?:boolean;guided?:boolean}) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [open,setOpen] = useState(false)
   const [collected,setCollected] = useState(false)
@@ -273,7 +248,7 @@ export function EvidencePreview({doc,label='Phóng to chi tiết',onOpen,isNew=f
     {open && <dialog ref={dialog} className="level-document-dialog artifact-dialog" onClose={()=>setOpen(false)} aria-label={doc.title}>
       <header className="document-dialog-heading"><h2>{doc.title}</h2><button onClick={()=>dialog.current?.close()} aria-label="Đóng chi tiết" autoFocus>×</button></header>
       {collected && <div role="status" className="artifact-collected">Đã thu thập bằng chứng · {doc.id}</div>}
-      {(doc.id!=='L5-M01' || !questions) && (artifact ? <ArtifactBody doc={doc} artifact={artifact} archiveConfirmation={archiveConfirmation} onVerify={()=>{if(isNew) onOpen?.()}}/> : <p>{doc.text}</p>)}
+      {(doc.id!=='L5-M01' || !questions) && (artifact ? <ArtifactBody doc={doc} artifact={artifact} onVerify={()=>{if(isNew) onOpen?.()}}/> : <p>{doc.text}</p>)}
       {questions && <VerificationTopics questions={questions} media={doc.id==='L5-M01'} responseLabel={
         doc.id==='L5-M01'?'Kết quả truy xuất':doc.id==='L5-C01'?'Phản hồi từ Ban Cứu trợ':
         doc.id==='L2-C01'?'Phản hồi từ bộ phận Nhân sự':'Phản hồi từ nhân viên hỗ trợ'}/>}

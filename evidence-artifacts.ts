@@ -6,7 +6,7 @@ export type Artifact =
 
 export const apexRecruitment = {
   offer:[['Vị trí','CTV nhập liệu'],['Hình thức','Trực tuyến'],['Thời gian','2 giờ/ngày'],['Thu nhập','350.000 đ/ngày']] as Fields,
-  website:[['Vị trí','Account Executive'],['Hình thức','Tại văn phòng'],['Trạng thái','Đang tuyển dụng']] as Fields
+  website:[['Vị trí','Nhân viên thiết kế đồ họa'],['Hình thức','Tại văn phòng'],['Trạng thái','Đang tuyển dụng']] as Fields
 }
 export const verificationTopics:Record<string,string[]> = {
   'L2-C01':['L2-C02','L2-C03','L2-C04'],

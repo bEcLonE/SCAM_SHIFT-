@@ -13,7 +13,7 @@ const types:Partial<Record<Tool,string>> = {
 
 export function ChapterTool({game,tool,collect,found,tutorialStep}:{game:Case;tool:Tool;collect:(id:string)=>void;found:string[];tutorialStep?:number}) {
   const topicIds = Object.values(verificationTopics).flat()
-  const documents = Object.values(game.evidence).filter(item=>item.tool === tool && !topicIds.includes(item.id) && item.id!=='L5-B05')
+  const documents = Object.values(game.evidence).filter(item=>item.tool === tool && !topicIds.includes(item.id))
   return <div className={'sim chapter-sim level-documents tool-'+tool}>
     <div className="app-brand"><Icon name={tool}/>{labels[tool]}</div>
     <div className="app-content">
@@ -26,7 +26,6 @@ export function ChapterTool({game,tool,collect,found,tutorialStep}:{game:Case;to
           {tutorialStep === 2 && tool === 'directory' && <TutorialCue step={3}>Liên hệ Quầy Bạn đọc để kiểm tra lịch mở cửa hôm nay.</TutorialCue>}
           <EvidencePreview doc={item} label={item.id==='directory' ? 'Liên hệ xác minh' : undefined} onOpen={()=>collect(item.id)} isNew={!found.includes(item.id)}
             guided={(tutorialStep === 1 && tool === 'phone') || (tutorialStep === 2 && tool === 'directory')}
-            archiveConfirmation={item.id==='L5-B04' ? {doc:game.evidence['L5-B05'],collected:found.includes('L5-B05'),collect:()=>collect('L5-B05')} : undefined}
             questions={verificationTopics[item.id]?.map(id=>({doc:game.evidence[id],collected:found.includes(id),collect:()=>collect(id)}))}/>
         </article>)}
     </div>

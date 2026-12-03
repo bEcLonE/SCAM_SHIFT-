@@ -425,6 +425,9 @@ summary{cursor:pointer}
 .artifact-nav{display:flex;flex-wrap:wrap;gap:.35rem}
 .artifact-nav button[aria-pressed=true]{background:#193b52;color:#fff;border-color:#193b52}
 .artifact-signature{display:flex;justify-content:flex-end;align-items:center;gap:1.2rem;margin:.7rem 0 0;text-align:center}
+.relief-seal{display:flex;justify-content:flex-end;margin:.85rem .35rem .35rem}
+.relief-seal span{display:grid;align-content:center;min-height:4.2rem;padding:.45rem .9rem;color:#a3292b;border:4px double currentColor;border-radius:50%;text-align:center;text-transform:uppercase;font:700 .72rem/1.35 Arial,sans-serif;letter-spacing:.035em;transform:rotate(-7deg)}
+.relief-seal strong{display:block;font-size:.85rem}
 .artifact-signature strong{color:#9b5854;border:2px dashed #9b5854;border-radius:50%;font-size:.73rem;padding:.6rem .45rem;transform:rotate(-7deg)}
 .artifact-signature i{display:block;font-family:cursive;font-size:1.35rem;font-weight:400;color:#263c52}
 .artifact-chat{max-width:560px;margin:auto;background:#dae6ec}
