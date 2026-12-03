@@ -18,6 +18,7 @@ p{line-height:1.55}
 h3{font-size:1rem}
 .top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1rem,3.5vw,4rem);background:#111821;gap:1rem}
 .wordmark{font-weight:850;letter-spacing:.13em;white-space:nowrap}
+button.wordmark{padding:0;border-color:transparent;background:transparent}
 .wordmark b,.eyebrow{color:var(--gold)}
 .mark{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:.45rem;border:1px solid #b9925e;color:var(--gold);border-radius:6px}
 .top-caption,.eyebrow,.shift-bar,.panel-heading,footer,.app-brand,.wall-sign{font-family:Consolas,monospace;letter-spacing:.09em}
@@ -30,7 +31,6 @@ h3{font-size:1rem}
 .menu-copy p{color:#c6cfd6;max-width:480px}
 .menu-copy .toolbar{margin-top:1.75rem}
 .menu .toolbar button{padding:.75rem 1.25rem}
-.menu footer{margin-top:2rem;font-size:.8rem}
 .menu-art{position:absolute;z-index:-1;inset:0 0 0 39%;background:linear-gradient(90deg,#10151d,transparent 47%),repeating-linear-gradient(90deg,#1b2631 0 1px,transparent 1px 17%),repeating-linear-gradient(0deg,#1b2631 0 1px,transparent 1px 24%),#141d27;overflow:hidden}
 .wall-sign{position:absolute;right:10%;top:20%;border:1px solid #68583f;padding:1rem 1.5rem;color:#c6a66f;background:#22262b;line-height:1.45;box-shadow:0 10px 30px #0005}
 .monitor{position:absolute;background:#182b36;border:8px solid #27333e;border-radius:8px;width:30%;height:30%;bottom:30%;box-shadow:0 20px 40px #000a;padding:6% 4% 2%}

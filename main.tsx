@@ -72,7 +72,7 @@ function App() {
   },[progress,chapterConsent])
 
   function start() { setPractice(null); if (chapterConsent) setOverlay('chapter'); else {setOverlay(null);setScreen('archive')} }
-  function menu() { setPractice(null);setOverlay(null);setScreen('menu') }
+  function menu() { setPractice(null);setOverlay(null);setCaseIntro(null);setScreen('menu');window.scrollTo(0,0) }
   function desk(next:Draft,isPractice = false) {
     audio.play('boot')
     audio.play('scan',.36)
@@ -155,7 +155,7 @@ function App() {
       if(control && !control.matches(':disabled,[aria-disabled="true"]')) audio.playClick()
     }}
     onChange={event=>{if(event.target instanceof HTMLSelectElement) audio.play('tool')}}>
-    <header className="top"><div className="wordmark"><span className="mark">S</span>CAM <b>SHIFT</b></div>
+    <header className="top"><button type="button" className="wordmark" onClick={menu} aria-label="SCAM SHIFT – Về menu chính"><span className="mark">S</span>CAM <b>SHIFT</b></button>
       <span className="top-caption">TRUNG TÂM HỖ TRỢ AN TOÀN SỐ</span>
       <div className="top-actions">
         {screen === 'desk' && <><button onClick={() => setOverlay('rules')}>Sổ tay</button><button onClick={() => setOverlay('pause')}>Tạm dừng</button></>}
@@ -165,7 +165,7 @@ function App() {
     {storageFailed && <div className="storage" role="status">Trình duyệt không lưu được tiến trình. Hãy giữ trang mở để tiếp tục.</div>}
     {screen === 'menu' && <main className="menu">
       <Workstation/>
-      <section className="menu-copy"><div className="hero-meta"><span className="eyebrow">CHAPTER 01 / FIRST SHIFT</span></div><h1>SCAM <em>SHIFT</em></h1>
+      <section className="menu-copy"><h1>SCAM <em>SHIFT</em></h1>
         <h2>Mỗi quyết định đều có hệ quả.</h2>
         <p>Bạn là nhân viên trực tại Trung tâm hỗ trợ an toàn số. Mỗi ngày, những người dân tìm đến bạn với các tin nhắn, cuộc gọi, email và yêu cầu đáng ngờ.</p>
         <p>Nhiệm vụ của bạn là kiểm tra thông tin, xác minh lời khai và đưa ra quyết định trước khi họ thực hiện những hành động có thể gây nguy hiểm.</p>
@@ -173,7 +173,7 @@ function App() {
         <p>Hãy điều tra cẩn thận. Mỗi quyết định đều có hệ quả.</p>
         <div className="toolbar"><button className="primary hero-start" onClick={start}><Icon name="play"/>Bắt đầu</button>
           <button onClick={beginPractice}><Icon name="document"/>Hướng dẫn</button></div>
-      </section><footer>BẢN CHƠI THỬ · V0.3</footer>
+      </section>
     </main>}
 
     {screen === 'archive' && <CaseArchive progress={progress} recentlyUnlocked={justUnlocked} onOpen={chooseCase} onMenu={menu}
@@ -187,7 +187,7 @@ function App() {
         <AnimatedProgress label="Tiến độ hướng dẫn" value={lesson+1} max={tutorialSteps}/>
         <button onClick={menu}>Bỏ qua hướng dẫn</button>
       </div>
-        : <div className="shift-bar"><span><Icon name="shield"/> CA TRỰC <b>01</b></span><span><Icon name="timer"/> HÔM NAY <b>{shiftDate}</b></span><span><Icon name="document"/> HỒ SƠ <b>{code(index)}</b></span><span><Icon name="check"/> ĐÃ XỬ LÝ <b>{done}/{cases.length}</b></span><span>ĐIỂM <b><CountUp value={total} format={formatPoints}/>/500</b></span><AnimatedProgress label="Tiến độ ca trực" max={cases.length} value={done}/><SystemStatus/></div>}
+        : <div className="shift-bar"><span><Icon name="timer"/> HÔM NAY <b>{shiftDate}</b></span><span><Icon name="document"/> HỒ SƠ <b>{code(index)}</b></span><span><Icon name="check"/> ĐÃ XỬ LÝ <b>{done}/{cases.length}</b></span><span>ĐIỂM <b><CountUp value={total} format={formatPoints}/>/500</b></span><AnimatedProgress label="Tiến độ xử lý hồ sơ" max={cases.length} value={done}/><SystemStatus/></div>}
       <div className="workspace">
         <section className="panel reception paper"><div className="panel-heading">PHIẾU TIẾP NHẬN</div><div className="panel-body">
           <div className="case-meta eyebrow"><span>{game.caseId ?? code(index)}</span><time dateTime={shiftDate.split('/').reverse().join('-') + 'T' + game.time}>{shiftDate} · {game.time}</time><span>LEVEL {game.level}</span></div><h2>{game.title}</h2><p>{game.topic}</p>

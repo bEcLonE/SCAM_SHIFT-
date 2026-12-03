@@ -167,7 +167,10 @@ export function AfterAction({game,index,code,report,practice,unlockLabel,onNext,
               </div>
               <p><Icon name={state==='skipped'?'document':entry.correct?'check':'cross'}/>{state==='skipped'?'Bạn chưa đưa ra nhận định.':entry.correct?'Bạn đã đưa ra nhận định phù hợp.':'Nhận định của bạn chưa phù hợp.'}</p>
             </section>
-            <p><strong>Kết quả và cách đối chiếu</strong><br/>{analysis}</p>
+            <section className="claim-comparison">
+              <h3><Icon name="document"/>Kết quả và cách đối chiếu</h3>
+              <p>{analysis}</p>
+            </section>
           </div>
         </details>
       })}

@@ -14,7 +14,7 @@ const collectedGroupDefinitions = [
   {id:'L4-D02',title:'Phiếu viện phí và kết quả tra cứu',children:['L4-B01'],keepParent:true},
   {id:'L5-M01',title:'Nguồn gốc tư liệu',children:verificationTopics['L5-M01']},
   {id:'L5-C01',title:'Phản hồi Ban Cứu trợ',children:verificationTopics['L5-C01']},
-  {id:'L5-D01',title:'Công văn và bản lưu',children:['L5-B04','L5-B05'],keepParent:true}
+  {id:'L5-D01',title:'Công văn và bản lưu',children:['L5-B04'],keepParent:true}
 ]
 export function collectedEvidenceGroups(caseId:string|undefined,found:string[],selected:string[]=[]):CollectedGroup[] {
   if (!caseId) return found.map(id=>({id,items:[id]}))

@@ -38,11 +38,13 @@ export function loadProgress():Progress {
     const current = JSON.parse(localStorage.getItem(progressKey) || 'null') as Progress|null
     if (current && Array.isArray(current.entries) && Number.isInteger(current.lastCase) && cases[current.lastCase]) {
       return {...current,entries:current.entries.map((entry,index)=>{
-        if (!entry || cases[index]?.caseId!=='CASE-004') return entry
+        const caseId = cases[index]?.caseId
+        if (!entry || (caseId!=='CASE-004' && caseId!=='CASE-005')) return entry
         const exists=(id:string)=>Object.hasOwn(cases[index].evidence,id)
+        const normalize=(ids:string[])=>[...new Set(ids.map(id=>caseId==='CASE-005' && id==='L5-B05' ? 'L5-C03' : id).filter(exists))]
         const clean=<T extends Pick<Submission,'found'|'findings'>>(record:T):T=>({
-          ...record,found:record.found.filter(exists),findings:record.findings.map(finding=>({
-            ...finding,sources:finding.sources.filter(exists)
+          ...record,found:normalize(record.found),findings:record.findings.map(finding=>({
+            ...finding,sources:normalize(finding.sources)
           }))
         })
         return {...entry,draft:entry.draft && clean(entry.draft),latest:entry.latest && clean(entry.latest)}

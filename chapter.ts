@@ -13,7 +13,7 @@ const viralRubrics:ClaimRubric[] = [
   {sets:[['L5-B03','L5-B01'],['L5-B03','L5-C02'],['L5-B03','L5-B02']],supporting:['L5-M12','L5-M13','L5-M14'],answer:4,evidence:2},
   {sets:[['L5-M12'],['L5-M13'],['L5-M14']],supporting:['L5-P01','L5-M11'],answer:4,evidence:3},
   {sets:[['L5-P01']],answer:3,evidence:2},
-  {sets:[['L5-D01','L5-B05']],supporting:['L5-B04','L5-C03'],answer:4,evidence:3},
+  {sets:[['L5-D01','L5-C03']],supporting:['L5-B04'],answer:4,evidence:3},
   {sets:[['L5-M02','L5-B02'],['L5-M02','L5-C04']],supporting:['L5-P01'],answer:4,evidence:3},
   {sets:[['L5-B03']],supporting:['L5-P01'],limits:['Thông tin cho thấy Minh Trí đã đối chiếu tên chủ tài khoản và mã tài khoản với kênh tiếp nhận được công bố trước khi chia sẻ.'],answer:4,evidence:2},
   {sets:[['L5-C05']],supporting:['L5-M02'],limits:['Sao kê giao dịch','Báo cáo giải ngân','Xác nhận từ người thụ hưởng'],answer:4,evidence:3}
@@ -83,9 +83,9 @@ export const chapter = data.levels.map((level,index) => {
   return {
     game,
     brief:{
-      steps:Object.keys(evidence).filter(id=>id!=='L2-C01' && id!=='L5-D01' && id!=='L5-B05' &&
+      steps:Object.keys(evidence).filter(id=>id!=='L2-C01' && id!=='L5-D01' &&
         !Object.entries(verificationTopics).some(([parent,topics])=>parent!=='L2-C01' && topics.includes(id)))
-        .map(id=>id==='L5-B04' ? [id,'L5-B05'] : verificationTopics[id] ? [id,...verificationTopics[id]] : [id]),
+        .map(id=>verificationTopics[id] ? [id,...verificationTopics[id]] : [id]),
       required:grounds[index] ?? {},rubrics,supporting:index===1 ? {1:['L2-B01']} : index===3 ? {
         0:['L4-D01','L4-P01'],2:['L4-D02','L4-M01'],3:['L4-D02','L4-M01'],4:['L4-C01'],5:['L4-C01']
       } : undefined,
