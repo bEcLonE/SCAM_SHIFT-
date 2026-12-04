@@ -18,7 +18,7 @@ import type { Draft } from './progression'
 import './style.css'
 import './cinematic.css'
 
-type Screen = 'menu' | 'archive' | 'archive-report' | 'intro' | 'desk' | 'report' | 'summary'
+type Screen = 'menu' | 'archive' | 'archive-report' | 'desk' | 'report' | 'summary'
 const practiceIndex = cases.length
 const scenarios = [...cases,practiceCase]
 const initial = ['Email thu bổ sung và phiếu đính kèm','Bài tuyển dụng và hợp đồng CTV','Cuộc gọi và SMS cập nhật','Cuộc gọi video và bản nháp viện phí','Bài kêu gọi cứu trợ','Tin nhắn về giờ mở cửa']
@@ -94,10 +94,6 @@ function App() {
     const draft = resumed ?? freshDraft(target)
     const options = cases[target].verdictOptions
     desk(draft.verdict && options && !options[draft.verdict] ? {...draft,verdict:''} : draft)
-  }
-  function chooseCase(target:number) {
-    if (target === 0 && !progress.entries.some(Boolean)) setScreen('intro')
-    else openCase(target)
   }
   function switchTool(next:Tool) {
     if (tool && toolScroll.current) toolPositions.current[tool] = toolScroll.current.scrollTop
@@ -177,11 +173,8 @@ function App() {
       </section>
     </main>}
 
-    {screen === 'archive' && <CaseArchive progress={progress} recentlyUnlocked={justUnlocked} onOpen={chooseCase} onMenu={menu}
+    {screen === 'archive' && <CaseArchive progress={progress} recentlyUnlocked={justUnlocked} onOpen={openCase} onMenu={menu}
       onReport={target=>{setArchivedCase(target);setScreen('archive-report');window.scrollTo(0,0)}}/>}
-    {screen === 'intro' && <main className="interstitial screen-enter"><div className="eyebrow">CHAPTER 01</div><h1>FIRST <em>SHIFT</em></h1><h2>Ca trực đầu tiên</h2>
-      <blockquote><strong>Quản lý trung tâm</strong><p>Chào mừng đến bàn tiếp nhận. Hôm nay bạn sẽ xử lý năm vụ việc. Đối chiếu nguồn thông tin, ghi lại nhận định trong sổ tay và đề xuất bước an toàn cho người dân.</p></blockquote>
-      <div className="toolbar"><button onClick={start}>Về hồ sơ vụ việc</button><button className="primary" onClick={() => openCase(0)}>Tiếp nhận CASE-001</button></div></main>}
     {screen === 'desk' && session && <main className={caseIntro===null || revealingDesk ? 'work desk-content-ready' : 'work'}>
       {practice ? <div className="shift-bar lesson-bar">
         <span><Icon name="shield"/> LUYỆN TẬP <b>{lesson+1}/{tutorialSteps}</b></span>
