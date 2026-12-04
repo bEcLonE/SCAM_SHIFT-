@@ -6,8 +6,8 @@
 
 | Vụ | Tài liệu | Lời khẳng định |
 |---|---:|---:|
-| CASE-001 · Tuition Trap | 5 | 4 |
+| CASE-001 · Tuition Notice | 5 | 4 |
 | CASE-002 · Dream Job | 6 | 5 |
-| CASE-003 · Identity Theft | 5 | 5 |
+| CASE-003 · Identity Update | 5 | 5 |
 | CASE-004 · Familiar Stranger | 7 | 6 |
 | CASE-005 · Viral Illusion | 8 | 8 |

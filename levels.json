@@ -8,8 +8,8 @@
       "level": 1,
       "caseId": "CASE-001",
       "timestamp": "08:15",
-      "titleEn": "TUITION TRAP",
-      "titleVi": "Bẫy học phí",
+      "titleEn": "TUITION NOTICE",
+      "titleVi": "Thông báo học phí",
       "maxScore": 100,
       "intakeTicket": {
         "reporterName": "Trần Minh Khôi",
@@ -254,8 +254,8 @@
       "level": 3,
       "caseId": "CASE-003",
       "timestamp": "10:30",
-      "titleEn": "IDENTITY THEFT",
-      "titleVi": "Bẫy định danh",
+      "titleEn": "IDENTITY UPDATE",
+      "titleVi": "Cập nhật định danh",
       "maxScore": 100,
       "intakeTicket": {
         "reporterName": "Nguyễn Hoàng Nam",
