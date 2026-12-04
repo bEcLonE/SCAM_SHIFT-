@@ -36,8 +36,6 @@ function App() {
   const [tool,setTool] = useState<Tool|null>(null)
   const [overlay,setOverlay] = useState<'rules'|'pause'|'submit'|'chapter'|null>(null)
   const [storageFailed,setStorageFailed] = useState(false)
-  const [fullscreen,setFullscreen] = useState(!!document.fullscreenElement)
-  const [fullscreenError,setFullscreenError] = useState(false)
   const [instance,setInstance] = useState(0)
   const [caseIntro,setCaseIntro] = useState<number|null>(null)
   const [revealingDesk,setRevealingDesk] = useState(false)
@@ -63,15 +61,6 @@ function App() {
     return ()=>window.clearTimeout(timer)
   },[toast])
 
-  useEffect(() => {
-    const syncFullscreen = () => {
-      setFullscreen(!!document.fullscreenElement)
-      setFullscreenError(false)
-    }
-    document.addEventListener('fullscreenchange',syncFullscreen)
-    return () => document.removeEventListener('fullscreenchange',syncFullscreen)
-  },[])
-
   useLayoutEffect(() => {
     if (toolScroll.current) toolScroll.current.scrollTop = tool ? toolPositions.current[tool] ?? 0 : 0
   },[screen,tool,instance])
@@ -84,14 +73,6 @@ function App() {
 
   function start() { setPractice(null); if (chapterConsent) setOverlay('chapter'); else {setOverlay(null);setScreen('archive')} }
   function menu() { setPractice(null);setOverlay(null);setCaseIntro(null);setScreen('menu');window.scrollTo(0,0) }
-  async function toggleFullscreen() {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen()
-      else await document.documentElement.requestFullscreen()
-    } catch {
-      setFullscreenError(true)
-    }
-  }
   function desk(next:Draft,isPractice = false) {
     audio.play('boot')
     audio.play('scan',.36)
@@ -175,14 +156,9 @@ function App() {
       <span className="top-caption">TRUNG TÂM HỖ TRỢ AN TOÀN SỐ</span>
       <div className="top-actions">
         {screen === 'desk' && <><button onClick={() => setOverlay('rules')}>Sổ tay</button><button onClick={() => setOverlay('pause')}>Tạm dừng</button></>}
-        <button type="button" className="fullscreen-toggle" onClick={toggleFullscreen} aria-pressed={fullscreen}
-          aria-label={fullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình'} title={fullscreen ? 'Thoát toàn màn hình (Esc)' : 'Toàn màn hình'}>
-          <Icon name={fullscreen ? 'collapse' : 'expand'}/><span>{fullscreen ? 'Thu nhỏ' : 'Toàn màn hình'}</span>
-        </button>
         {audio.controls}
       </div>
     </header>
-    {fullscreenError && <div className="storage" role="status">Trình duyệt không cho phép mở chế độ toàn màn hình.</div>}
     {storageFailed && <div className="storage" role="status">Trình duyệt không lưu được tiến trình. Hãy giữ trang mở để tiếp tục.</div>}
     {screen === 'menu' && <main className="menu">
       <Workstation/>

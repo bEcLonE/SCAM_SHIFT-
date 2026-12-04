@@ -16,8 +16,6 @@ const icons:Record<string,string> = {
   broadcast:'M5 10h4l8-5v14l-8-5H5z M8 14l2 6 M20 9l2-2m-2 8l2 2',
   lock:'M6 11h12v10H6z M9 11V8a3 3 0 016 0v3',
   play:'M8 5l11 7-11 7z',
-  expand:'M9 3H3v6 M15 3h6v6 M3 15v6h6 M21 15v6h-6',
-  collapse:'M3 9h6V3 M21 9h-6V3 M3 15h6v6 M21 15h-6v6',
   audio:'M4 9h4l5-4v14l-5-4H4z M16 9c2 1 2 5 0 6m2-8c4 3 4 7 0 10',
   muted:'M4 9h4l5-4v14l-5-4H4z M17 10l4 4m0-4l-4 4',
   timer:'M12 4a8 8 0 100 16 8 8 0 000-16z M12 8v5l3 1',
